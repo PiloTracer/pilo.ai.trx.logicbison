@@ -1,0 +1,65 @@
+## Payment Systems OS (.ai.trx) gitignore
+
+# Local / runtime scratch
+tmp/
+temp/
+tmp-*.out
+uploads/*
+*.zip
+
+# Credentials, secrets, keys, and payment dumps (NEVER commit)
+**/credentials/
+**/credential/
+**/credenciales/
+**/secrets/
+**/private/
+**/.private/
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.key
+*.crt
+*.jks
+*.keystore
+
+# Payment export / settlement / cardholder logs (NEVER commit)
+*settlement*.csv
+*payout*.csv
+*chargeback*.csv
+*dispute*.csv
+*cardholder*
+*pan-dump*
+
+# Build output
+node_modules/
+dist/
+build/
+.next/
+venv/
+__pycache__/
+*.pyc
+
+# Working drafts (not tracked)
+.work.trx/local/
+**/drafts/*.docx
+**/drafts/*.pdf
+
+# OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Cursor/AI local config
+.cursor/mcp.json
+AI_RULES.md
+reasonix.toml
+
+# Agent workspace
+**/tmp/
+**/temp/
+**/.tmp/
+**/.temp/

@@ -1,0 +1,84 @@
+<!-- TRX_DESIGN_OS_BEGIN -->
+<!-- Managed block — written by @trx-deploy-basic / @trx-deploy-files. Do not hand-edit
+     inside these markers: `@trx-deploy-basic update` refreshes this region in place.
+     Everything outside the markers belongs to other frameworks and is never touched
+     by Payment Systems OS work. -->
+
+## Payment Systems OS (`.ai.trx/`) — non-blocking payment evaluation & improvement
+
+**Cardinal Non-Blocking Mandate:** Payment Systems OS exists solely to evaluate how this system processes inbound/outbound payments and to provide verifiable, prioritized improvement recommendations. It defines **zero blocking prerequisite gates**, **never stops or blocks any workflow or commit**, inspects application code **read-only**, and writes advisory artifacts **exclusively under `.work.trx/`**. It never edits `.work/`, `.work.biz/`, `.work.ui/`, another framework's section of this file, or application source code — engineering implementation is handed off to the operator or `@ai-director`.
+
+REPLACE_TRX_POINTER_SECTION
+
+### Source resolution and path rules
+
+Apply these before reading any `.ai.trx/<path>` reference in this block:
+
+1. `.cursorrules` (this file) and `.work.trx/**` — always local, in both modes.
+2. **Thin-client** (`$AI_TRX_SOURCE` set and readable): every `.ai.trx/<path>` resolves to `$AI_TRX_SOURCE/<path>` — `skills/<id>/skill.md`, `skills/SKILL_DEPENDENCIES.md`, `standards/**`, `concepts/**`, `docs/**`, `scripts/**`, `templates/**`. Never assume a local `.ai.trx/` exists.
+3. **Fat-client**: read `.ai.trx/<path>` locally in this repo.
+4. **Unreachable source:** report `payment-systems-os source unreachable: $AI_TRX_SOURCE` and ask the operator for the updated path — do not guess.
+5. Other frameworks' roots are resolved by their own sections. Never resolve a `.ai/`, `.ai.biz/`, or `.ai.ui/` path from this block.
+
+### Four-layer rule separation (mandatory — never conflate)
+
+Every finding and recommendation MUST carry exactly one primary layer tag:
+- `[L1: Security]` — PCI DSS v4.0.1, SAQ scoping, tokenization, Req 6.4.3 / 11.6.1 script controls (`$AI_TRX_SOURCE/standards/20261231-LAYER1-GLOBAL-SECURITY-STANDARD.md`).
+- `[L2: Jurisdiction]` — OFAC sanctions, FATF Black/Grey lists, EBA PSD2/SCA, US Nacha ACH, US Durbin (`$AI_TRX_SOURCE/standards/20261231-LAYER2-JURISDICTION-SANCTIONS-STANDARD.md`).
+- `[L3: Network]` — EMVCo 3DS 2.2+, Visa Secure / MC Identity Check / Amex SafeKey, Visa/MC Core Rules, MCCs, surcharging, chargeback windows (`$AI_TRX_SOURCE/standards/20261231-LAYER3-NETWORK-SCHEME-STANDARD.md`).
+- `[L4: Processor]` — Stripe / Connect / Restricted Businesses, Adyen, PayPal Checkout & Payouts, e-wallets, payout rails (`$AI_TRX_SOURCE/standards/20261231-LAYER4-PROCESSOR-RAILS-STANDARD.md`).
+- `[OPS: Operations]` — Auth rate optimization, soft/hard decline retries, idempotency, webhooks, 3-way reconciliation, dispute ops, failover (`$AI_TRX_SOURCE/standards/20261231-OPERATIONAL-EXCELLENCE-STANDARD.md`).
+
+### Payment Systems skills (all 18 — zero prerequisite gates)
+
+| Skill | Purpose |
+|-------|---------|
+| `trx-deploy-basic` | Thin-client deploy / update / status of this block |
+| `trx-deploy-files` | Fat-client vendored deploy of `.ai.trx/` |
+| `trx-bootstrap` | Optional scaffold of `.work.trx/` and `.cursorrules` |
+| `trx-session` | Session open/close, HANDOFF/NEXT, scoped git (`start`, `close`, `context`, `commit`, `add`, `status`) |
+| `trx-director` | Free-text payment router: `@trx-director - <what you want>`; never blocks or dead-ends |
+| `trx-sources` | Curate, grade (`A`–`D`), and audit freshness of official payment specs & regulations |
+| `trx-discover` | Read-only scan of payment rails, processors, auth flows, webhooks, and jurisdictions |
+| `trx-audit` | Full multi-layer evaluation across Layers 1–4 + Operations (`full`, `quick`, `layer`) |
+| `trx-advisory` | Situational payment counsel: layer-separated tradeoffs, ranked options, anti-advice |
+| `trx-security-pci` | Layer 1: PCI DSS v4.0.1, SAQ scoping, tokenization, client-side script security |
+| `trx-compliance-geo` | Layer 2: OFAC sanctions, FATF lists, EBA PSD2/SCA, US Nacha ACH & Durbin |
+| `trx-network-3ds` | Layer 3: EMV 3DS 2.2+, Visa/MC/Amex programs, liability shift, MCCs, surcharging, disputes |
+| `trx-processor-rails` | Layer 4: Stripe/Connect/Restricted Businesses, Adyen, PayPal, e-wallets, outbound payouts |
+| `trx-auth-optimize` | Operations: auth rates, soft/hard decline retries, network tokens, local acquiring |
+| `trx-reconcile-ops` | Operations: idempotency, webhook safety, payout state machines, 3-way reconciliation |
+| `trx-dispute-ops` | Operations: chargebacks, compelling evidence (CE 3.0), pre-dispute alerts, VAMP/ECP ratios |
+| `trx-roadmap` | Phased, rollback-safe improvement backlog with handoff specs for `@ai-director` |
+| `trx-review` | Periodic review of recommendation adoption, measured outcomes, and source freshness |
+
+**Usage:** Read `$AI_TRX_SOURCE/skills/<id>/skill.md` and run immediately — never stop on missing prerequisites.
+
+### Payment advisory context files (`.work.trx/`)
+
+| File | Purpose |
+|------|---------|
+| `.work.trx/coverage.md` | Informational evaluation coverage map across Layers 1–4 + Ops (never blocks) |
+| `.work.trx/context/HANDOFF.md` | Session handoff |
+| `.work.trx/plans/NEXT.md` | Tactical next evaluations & improvement queue |
+| `.work.trx/plans/UNKNOWNS.md` | Open payment system unknowns |
+| `.work.trx/system/system-profile.md` | Discovered processors, rails, currencies, jurisdictions, and flows |
+| `.work.trx/findings/findings-register.md` | Active layer-tagged findings (`F-NNN`, `P0`–`P3`) |
+| `.work.trx/recommendations/RECOMMENDATIONS.md` | Append-only recommendation & outcome ledger (`R-NNN`) |
+
+### Advisory checks (non-blocking)
+
+| Check | Command | Reports when |
+|-------|---------|--------------|
+| Touch scope | bash scripts/touch-scope-verify.sh | File outside `.work.trx/touch-scope` |
+| Blast radius | bash scripts/blast-radius-check.sh | Cross-area diff >=3 areas |
+| Advisory & CHD hygiene | bash scripts/advisory-verify.sh | Missing evidence links or suspected PAN/secret in `.work.trx/` |
+
+### Output & safety contracts (binding)
+
+- **Zero CHD/secret exposure:** NEVER store PANs, CVVs, Track data, bank account numbers, live API keys, or webhook signing secrets in `.work.trx/`.
+- **Operator handoff:** close every operator-facing report per `$AI_TRX_SOURCE/skills/SKILL_DEPENDENCIES.md` § Operator handoff contract (Form A single line when nothing is needed; otherwise numbered `**Needs your approval:**` with `path:L<n>`, numbered `**Needs your answer:**`, and one `**Next step:**`).
+- **Document clarity:** every generated report/plan carries a <=4-line Status/Needs header, separate Decisions / Open questions lists, and one `## Next action`.
+- **Evidence discipline:** cite Grade `A`–`D` official sources from `$AI_TRX_SOURCE/docs/sources/verified-sources.md` (or observed `path:L<n>`); mark unverified thresholds `Unverified`. Attribution and credit follow the Axioms block at the top of this file.
+
+<!-- TRX_DESIGN_OS_END -->

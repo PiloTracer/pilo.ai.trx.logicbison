@@ -1,0 +1,17 @@
+#!/bin/sh
+# commit-msg — reject Co-authored-by attribution trailers per global Axioms;
+# print advisory note if task ref prefix is absent (never blocks for missing ref).
+
+if grep -qiE '^Co-authored-by:' "$1"; then
+  echo "ERROR: Co-authored-by trailers are not permitted by repository attribution rules. Remove them and retry." >&2
+  exit 1
+fi
+
+FIRST="$(head -1 "$1")"
+case "$FIRST" in
+  [A-Z]*-[0-9]*:*) ;;
+  fix:*|feat:*|docs:*|refactor:*|chore:*|style:*|test:*) ;;
+  *) echo "ADVISORY: commit subject has no task ref (e.g. TRX-123: ... or feat: ...)" >&2 ;;
+esac
+
+exit 0

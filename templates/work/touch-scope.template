@@ -1,0 +1,20 @@
+# Touch Scope — optional change boundary for a work session
+#
+# Payment Systems OS hooks are strictly warn-only (never block commits).
+# Copy this file to `.work.trx/touch-scope` when editing framework files or
+# organizing scoped evaluation updates.
+#
+# Example entries (uncomment and tailor):
+#
+# .cursorrules
+# .work.trx/
+# .work.trx/context/
+# .work.trx/plans/
+# .work.trx/reports/
+# skills/
+# standards/
+# concepts/
+# templates/
+# scripts/
+# hooks/
+# docs/

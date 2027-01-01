@@ -1,0 +1,25 @@
+#!/bin/sh
+# pre-commit — Payment Systems OS advisory check (STRICTLY NON-BLOCKING).
+#
+# Runs touch-scope-verify, blast-radius-check, and advisory-verify (CHD/secret
+# hygiene) in warn-only mode. Prints helpful feedback and ALWAYS exits 0:
+# Payment Systems OS evaluates and advises, and NEVER stops or blocks commits.
+
+REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+
+SCRIPTS=""
+if [ -d "${REPO_ROOT}/scripts" ]; then
+  SCRIPTS="${REPO_ROOT}/scripts"
+elif [ -d "${REPO_ROOT}/.ai.trx/scripts" ]; then
+  SCRIPTS="${REPO_ROOT}/.ai.trx/scripts"
+else
+  exit 0
+fi
+
+for check in touch-scope-verify blast-radius-check advisory-verify; do
+  if [ -f "${SCRIPTS}/${check}.sh" ]; then
+    bash "${SCRIPTS}/${check}.sh" --warn-only || true
+  fi
+done
+
+exit 0
