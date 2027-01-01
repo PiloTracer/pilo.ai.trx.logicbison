@@ -17,6 +17,8 @@ When evaluating any payment system under `[L1: Security]`, inspect and report on
 - Trace where raw PAN (Primary Account Number) or SAD (CVV/CVC, Track data, PIN) enters, touches, or traverses client browsers, mobile apps, edge proxies, API gateways, application servers, queues, logs, or databases.
 - Classify the **observed** SAQ posture vs. the **intended** SAQ posture:
   - **SAQ A** (lowest burden): card data entry is fully outsourced to a PCI-validated third-party service provider via redirect or isolated hosted iframe/Elements; no electronic storage, processing, or transmission of account data on merchant systems; client-side page integrity controls satisfied.
+    - **Script criterion (SAQ A r1, PCI SSC FAQ 1588):** merchants that **embed** a processor's payment page must confirm the page is not susceptible to script attacks, either with techniques such as Req 6.4.3 / 11.6.1 or with the processor's confirmation that its solution, used as instructed, protects the page. It does not apply to redirects or fully outsourced payment.
+    - **Reports on Compliance (FAQ 1331):** SAQ criteria do not decide which requirements apply to a ROC unless the compliance-accepting entity agrees.
   - **SAQ A-EP**: merchant web server delivers the payment page or JavaScript that posts/influences how cardholder data is sent to the TPSP (higher scope than SAQ A).
   - **SAQ D**: merchant servers directly receive, transmit, process, or store PAN (highest burden — strong architectural recommendation to descope via hosted fields/tokenization unless genuinely acting as a gateway/vault).
 - **High-value improvement pattern:** flag every place where backend servers touch raw card fields unnecessarily and recommend exact descoping paths (e.g., hosted Elements / Drop-in / Redirect → processor/network token).
@@ -26,7 +28,7 @@ When evaluating any payment system under `[L1: Security]`, inspect and report on
 - Any observed logging or persistence of SAD is an immediate **`P0` Critical Advisory Risk**.
 
 ### 3. PAN Protection, Masking & Tokenization (PCI DSS Req 3.4 / 3.5)
-- If PAN is ever displayed, verify masking (maximum first 6 / last 4 digits — or tighter last-4 only) and verify raw PAN is never stored when a processor token or network token suffices.
+- If PAN is ever displayed, verify masking shows **only the last 4 digits** and verify raw PAN is never stored when a processor token or network token suffices.
 - Check frontend analytics/session-replay tools (FullStory, Hotjar, Segment, PostHog, GA) on checkout pages to ensure input masking/exclusion prevents accidental CHD capture.
 
 ### 4. Client-Side Payment Page Script Security (PCI DSS v4.0.1 Req 6.4.3 & Req 11.6.1)

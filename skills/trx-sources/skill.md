@@ -18,7 +18,7 @@ description: >-
 - **Document clarity contract** (`skills/SKILL_DEPENDENCIES.md`): applies when updating `.work.trx/research/sources.md`.
 - **Operator handoff contract** (`skills/SKILL_DEPENDENCIES.md`): mandatory close on every response.
 
-**Canonical primary catalog:** `docs/sources/verified-sources.md` (15 foundational Grade A portals across Layers 1–4) · **Project supplement:** `.work.trx/research/sources.md`.
+**Canonical primary catalog:** `docs/sources/verified-sources.md` (15 foundational Grade A portals across Layers 1–4) · **Country and region atlas:** `docs/sources/global-jurisdictions.md` · **Project supplement:** `.work.trx/research/sources.md`.
 
 ---
 
@@ -38,7 +38,7 @@ description: >-
 
 ## Execution Protocol
 
-1. **Read catalog:** load `docs/sources/verified-sources.md` and (if present) `.work.trx/research/sources.md`.
+1. **Read catalog:** load `docs/sources/verified-sources.md` and (if present) `.work.trx/research/sources.md`. For `find` on a country or regulator, search `docs/sources/global-jurisdictions.md` first.
 2. **Enforce layer separation:** every entry MUST belong to one primary layer (`[L1: Security]`, `[L2: Jurisdiction]`, `[L3: Network]`, `[L4: Processor]`, or `[OPS: Operations]`). Never mix processor policies with statutory regulations.
 3. **Grade honestly (`CONVENTIONS.md` § 5):**
    - **A:** PCI SSC, EMVCo, Visa/Mastercard/Amex official hubs, OFAC, FATF, EBA, Nacha, Stripe/Adyen/PayPal first-party docs, or directly observed codebase/telemetry.
@@ -46,6 +46,7 @@ description: >-
    - **C:** Vendor marketing blogs, consultancies, single anecdotes (must corroborate with Grade A before carrying a `P0`/`P1` recommendation).
    - **D:** Undated claims or model memory (never authoritative; mark `Unverified`).
 4. **Freshness check (`check-freshness`):**
+   - Atlas rows → report the count by check mark (`Read` / `Extract` / `Portal` / `Manual`), anything past its window, and change-calendar dates in the next 180 days. Only reading the primary clause raises a row to `Read`.
    - OFAC & FATF → always flag `verify live at evaluation time`.
    - Network rules & processor APIs/restricted lists → flag if verified >6 months ago.
    - PCI DSS / PSD2 / Nacha → flag if verified >12 months ago.

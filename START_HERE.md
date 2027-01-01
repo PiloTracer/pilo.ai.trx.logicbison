@@ -33,6 +33,8 @@
        │
        ├── "OFAC / FATF / EU PSD2-SCA / US Nacha ACH / Durbin" (Layer 2) ──► `@trx-compliance-geo evaluate`
        │
+       ├── "Rules in a specific country / do we need a licence?" (Layer 2) ──► `@trx-compliance-geo region - <country>` · `licensing`
+       │
        ├── "EMV 3DS 2.2+ / Visa Secure / MC Identity Check / SafeKey / MCC / surcharging" (Layer 3) ──► `@trx-network-3ds evaluate`
        │
        ├── "Stripe / Connect / Adyen / PayPal / e-wallets / payouts / restricted industries" (Layer 4) ──► `@trx-processor-rails evaluate`
@@ -91,7 +93,7 @@ Load Tier 1 via `@trx-session start` or `@trx-session context` (read-only). Neve
 | Evaluating one specific rule layer | Only that layer's standard under `standards/20261231-LAYER*.md` + its concept prompt |
 | Verifying regulatory/spec citations | Relevant layer section in `docs/sources/verified-sources.md` |
 | Building a roadmap or tracking outcomes | `.work.trx/recommendations/RECOMMENDATIONS.md` and `.work.trx/findings/findings-register.md` |
-| Implementing recommended code changes | Hand off to `@ai-director` (engineering) — Payment Systems OS does not edit app code |
+| Implementing recommended code changes | `@trx-fix fix - <finding or path>` for one bounded fix you explicitly request; `@ai-director` for larger work. No other `trx-*` skill edits app code |
 
 ---
 
@@ -101,5 +103,5 @@ Load Tier 1 via `@trx-session start` or `@trx-session context` (read-only). Neve
 - **Conflating rule layers** — never cite a Stripe Restricted Business rule as "federal law", never cite PCI DSS as an SCA mandate, never cite Visa Core Rules as a processor API limitation.
 - **Unverified or undated regulatory claims** — always cite the exact official source and evidence grade (`A`–`D`), or explicitly mark `Unverified`.
 - **Storing CHD / PAN / CVV / live API keys** in `.work.trx/` reports, logs, or examples.
-- **Mutating target application code** during an evaluation skill — output structured recommendations and hand off implementation to the operator or `@ai-director`.
+- **Mutating target application code** during an evaluation skill — output structured recommendations and hand off implementation to the operator or `@ai-director`. Only `@trx-fix` edits code, and only on explicit request.
 - **Unscored recommendations** — every consequential recommendation goes into `.work.trx/recommendations/RECOMMENDATIONS.md` with an observable expected outcome so `@trx-review` can measure whether it worked.

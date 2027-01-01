@@ -16,7 +16,7 @@ Sanctions compliance (OFAC) and high-risk AML/KYC geographic controls (FATF) are
    - Check for **stale hardcoded country lists** in application code — sanctions programs evolve continuously. Recommend data-driven screening (via specialized compliance provider or processor KYC/sanctions engine) backed by live list refreshes from https://ofac.treasury.gov/.
    - Evaluate hit-handling workflow: deterministic fuzzy-matching tuning, human compliance escalation queue, audit trail retention, and safe handling of false positives without exposing screening logic to bad actors.
 3. **FATF Black & Grey List Risk Tiering (AML / KYC / EDD):**
-   - Distinguish **Black List** (High-Risk Jurisdictions subject to a Call for Action — stringent countermeasures / enhanced due diligence) from **Grey List** (Jurisdictions under Increased Monitoring — targeted EDD, tighter monitoring, payout holds).
+   - Distinguish **Black List** (High-Risk Jurisdictions subject to a Call for Action — stringent countermeasures / enhanced due diligence) from **Grey List** (Jurisdictions under Increased Monitoring — factor into risk analysis). FATF does **not** call for EDD on grey-listed jurisdictions and does not envisage de-risking; it calls for a risk-based approach. EDD there should follow from the customer's own risk or from a specific local law, not from the listing alone.
    - Because FATF updates its lists three times per year (Feb/Jun/Oct plenaries), check how the system ingests updates from https://www.fatf-gafi.org/en/countries/black-and-grey-lists.html and applies risk-based KYC/EDD triggers rather than static code constants.
 4. **Processor Responsibility Boundary (Avoid Layer Conflation):**
    - Clarify what the processor (`[L4: Processor]`, e.g., Stripe Connect Express/Standard or Adyen Balance Platform) screens vs. what the platform itself remains legally responsible for screening (`[L2: Jurisdiction]`).
@@ -24,5 +24,5 @@ Sanctions compliance (OFAC) and high-risk AML/KYC geographic controls (FATF) are
 ## Deliverable Shape
 
 - Inbound vs. outbound screening coverage map across onboarding, checkout, and payout surfaces.
-- Hardcoded/stale list findings (`path:L<n>`) and missing EDD triggers.
+- Hardcoded/stale list findings (`path:L<n>`) and missing EDD triggers, plus any blanket grey-list blocking or EDD that no law or risk assessment supports.
 - Prioritized screening architecture improvements + explicit recommendation to validate formal sanctions/AML program scope with qualified legal/compliance counsel.

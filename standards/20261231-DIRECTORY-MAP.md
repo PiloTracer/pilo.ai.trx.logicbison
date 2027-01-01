@@ -8,7 +8,7 @@ Stored in the source Payment Systems OS. In thin-client mode, read from `$AI_TRX
 
 ```text
 .ai.trx/
-├── skills/              # 18 non-blocking payment evaluation & ops skills (skills/<id>/skill.md)
+├── skills/              # 19 non-blocking payment evaluation & ops skills (skills/<id>/skill.md)
 ├── standards/           # 7 binding standards (framework + Layers 1–4 + Payment Operations)
 ├── concepts/            # 12 domain concept playbooks (TRX-01..TRX-12)
 ├── docs/                # Verified official sources catalog, non-blocking guide, adoption guide

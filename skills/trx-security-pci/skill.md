@@ -39,8 +39,10 @@ description: >-
 ## Evaluation Steps
 
 1. **Trace Cardholder Data & SAQ Scope:** inspect frontend checkout views, mobile payment screens, backend controllers, API proxies, and DB models for raw PAN or SAD (`cardNumber`, `pan`, `cvv`, `cvc`, `securityCode`, `track1`, `track2`). Distinguish redirect / hosted iframe (SAQ A candidate) vs. merchant-served payment JS (SAQ A-EP) vs. server-handled PAN (SAQ D).
+   - SAQ A r1 script criterion ([FAQ 1588](https://www.pcisecuritystandards.org/faqs/1588/)): merchants who **embed** a processor's payment page must confirm the page is not susceptible to script attacks, either with techniques such as Req 6.4.3 / 11.6.1 or with the processor's confirmation that its solution, used as instructed, protects the page. It does not apply to redirects or fully outsourced payment.
+   - For a Report on Compliance, SAQ criteria do not decide which requirements apply unless the compliance-accepting entity (acquirer or brand) agrees ([FAQ 1331](https://www.pcisecuritystandards.org/faqs/1331/), Aug 2026).
 2. **SAD Non-Storage Scan (PCI DSS Req 3.3):** inspect request logging middleware, error trackers (Sentry/Datadog/Bugsnag), APM configs, Redis/queues, and database migrations to ensure CVV/CVC, Track data, and PIN are never persisted or logged. Flag any observed SAD persistence/logging as **`P0`**.
-3. **PAN Masking, Tokenization & Replay Exclusion (Req 3.4 / 3.5):** verify PANs are replaced by processor/network tokens, displayed at most masked (last 4 preferred), and excluded from frontend session-replay / analytics scripts on checkout routes.
+3. **PAN Masking, Tokenization & Replay Exclusion (Req 3.4 / 3.5):** verify PANs are replaced by processor/network tokens, displayed masked with only the last 4 digits visible, and excluded from frontend session-replay / analytics scripts on checkout routes.
 4. **Client-Side Script Integrity & Tamper Detection (PCI DSS v4.0.1 Req 6.4.3 & Req 11.6.1):**
    - Inventory every `<script>` and third-party tag loaded on checkout/payment pages.
    - Check `Content-Security-Policy` headers, SRI (`integrity=`) attributes, script justification records, and automated header/script change-detection monitoring.

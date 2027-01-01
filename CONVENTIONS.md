@@ -6,7 +6,7 @@ Payment Systems OS (`.ai.trx`) has **one purpose**: evaluate how a payment syste
 
 1. **Never block or stop anything.** No `trx-*` skill may emit a prerequisite gate stop, refuse to run because `.work.trx/` or an upstream file is absent, fail a target project's build/deploy, or block a git commit.
 2. **Degrade gracefully on missing context.** When system metadata (jurisdictions, MCC, processor settings, volume metrics) is missing, evaluate what is observable in the codebase/architecture, explicitly mark gaps as `Unknown` or `Assumption`, produce concrete recommendations on observable surfaces, and list the specific questions whose answers would refine the assessment.
-3. **Read-only target inspection.** Evaluation skills read application code, infrastructure manifests, API schemas, payment configs, and anonymized metrics/logs — they **never modify** target application code, dependencies, database schemas, or CI pipelines. All advisory outputs write strictly under `.work.trx/`.
+3. **Read-only target inspection.** Evaluation skills read application code, infrastructure manifests, API schemas, payment configs, and anonymized metrics/logs — they **never modify** target application code, dependencies, database schemas, or CI pipelines. All advisory outputs write strictly under `.work.trx/`. `trx-fix` is the one exception: it edits application code only when a developer explicitly asks for that fix (`skills/SKILL_DEPENDENCIES.md`).
 4. **Advisory hooks only.** Any git hook shipped by Payment Systems OS (`hooks/pre-commit`) runs strictly in warn-only mode and exits `0`. It never blocks a developer commit.
 5. **Advisory disclaimer.** Evaluations are technical, architectural, and operational assessments grounded in published official specifications and regulatory libraries. They are not legal advice or a Qualified Security Assessor (QSA) Report on Compliance (ROC). Legal/regulatory findings must state when qualified legal counsel or QSA confirmation is warranted.
 
@@ -33,7 +33,7 @@ Every standard, concept, verified source, audit finding, and recommendation MUST
 ### Skills
 - Format: `trx-{role}` in **kebab-case** (lowercase ASCII, hyphens).
 - Stable id: folder name = YAML `name:` in `skill.md` = `@<skill-id>` handle.
-- All 18 skills carry zero prerequisite gates.
+- All 19 skills carry zero prerequisite gates.
 
 ### Documents & Project Memory (`.work.trx/`)
 - `coverage.md` — advisory evaluation coverage ledger across Layers 1–4 and Operations (informational only; never blocks).

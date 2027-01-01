@@ -271,6 +271,11 @@ import sys
 new = open(sys.argv[1]).read()
 old = open(sys.argv[2]).read()
 head = new.split('<!-- TRX_DESIGN_OS_BEGIN -->')[0]
+# With Agent OS as a sibling, deploy prepends one axioms block plus one blank line.
+# Ignore exactly that region; everything else must still match byte for byte.
+AX_B, AX_E = '<!-- AGENT_OS_AXIOMS_BEGIN -->\n', '<!-- AGENT_OS_AXIOMS_END -->\n\n'
+if AX_B not in old and head.startswith(AX_B) and head.count(AX_B) == 1 and head.count(AX_E) == 1:
+    head = head.split(AX_E, 1)[1]
 sys.exit(0 if head.rstrip('\n') == old.rstrip('\n') and '<!-- BIZ_DESIGN_OS_END -->' in new else 1)
 PYEOF
 

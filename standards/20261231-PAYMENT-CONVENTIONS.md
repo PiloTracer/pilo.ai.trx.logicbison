@@ -7,8 +7,8 @@
 Payment Systems OS exists strictly to **evaluate current payment system operation and provide actionable feedback and improvement recommendations**.
 
 1. **Zero blocking gates.** No skill may halt or refuse execution because `.work.trx/`, a system profile, a metrics export, or a prior audit is absent.
-2. **Read-only inspection of target code.** Skills read application source, API schemas, payment configs, IaC, and anonymized logs/metrics. They write advisory artifacts strictly inside `.work.trx/`.
-3. **Never halt engineering or production flows.** Output recommendations with priority (`P0`–`P3`), expected impact, effort, and safe incremental rollout/rollback plans. Implementation is always the operator's decision (executed directly or delegated to `@ai-director`).
+2. **Read-only inspection of target code.** Skills read application source, API schemas, payment configs, IaC, and anonymized logs/metrics. They write advisory artifacts strictly inside `.work.trx/`. `trx-fix` is the one exception: it edits application code only when a developer explicitly asks for that fix.
+3. **Never halt engineering or production flows.** Output recommendations with priority (`P0`–`P3`), expected impact, effort, and safe incremental rollout/rollback plans. Implementation is always the operator's decision (executed directly, delegated to `@ai-director`, or requested explicitly through `@trx-fix`).
 4. **Advisory scope boundary.** Technical and operational findings are grounded in published Grade A standards and regulatory portals (`docs/sources/verified-sources.md`). They do not constitute legal counsel or a formal QSA Report on Compliance (ROC). Where statutory interpretation, sanctions licensing, or formal PCI attestation is involved, explicitly state `"Recommend confirmation with legal counsel / QSA."`
 
 ## 2. Four-Layer Separation Contract

@@ -30,7 +30,9 @@ Evaluate all five jurisdictional domains relevant to the system's operating geog
 - **Global AML standard:** FATF maintains two public lists updated three times per year: High-Risk Jurisdictions subject to a Call for Action (**Black List**) and Jurisdictions under Increased Monitoring (**Grey List**).
 - **Evaluate:**
   - Whether KYC/KYB onboarding, transaction monitoring, and outbound payout workflows dynamically ingest or regularly refresh FATF list classifications.
-  - Whether counterparties tied to FATF-listed jurisdictions trigger **Enhanced Due Diligence (EDD)** (source of funds, beneficial ownership verification, tighter payout velocity limits, manual compliance review) rather than being treated identically to low-risk corridors.
+  - **Black List:** whether counterparties tied to call-for-action jurisdictions trigger **Enhanced Due Diligence (EDD)** (source of funds, beneficial ownership verification, tighter payout velocity limits, manual compliance review) and any countermeasures FATF calls for.
+  - **Grey List:** whether treatment is **risk-based**. FATF does not call for EDD on jurisdictions under increased monitoring and does not envisage de-risking. Flag blanket grey-list blocking or automatic EDD as an avoidable loss unless local law requires it.
+  - Whether stricter national or regional law is checked separately (for example the EU list of high-risk third countries).
   - Flag hardcoded or stale jurisdiction risk tables as `P1` improvements; direct live verification against https://www.fatf-gafi.org/en/countries/black-and-grey-lists.html.
 
 ### 3. European Economic Area — EBA PSD2 & Strong Customer Authentication (SCA)

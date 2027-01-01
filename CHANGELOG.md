@@ -4,6 +4,25 @@ All notable changes to Payment Systems OS (`.ai.trx` / `pilo.ai.trx.logicbison`)
 
 The format follows Keep a Changelog and Semantic Versioning.
 
+## [Unreleased]
+
+### Added
+- `docs/sources/global-jurisdictions.md`: payment regulators and instruments by region in priority order (Costa Rica, Latin America, Europe, Asia, United States, then the rest), with a check mark per row and a change calendar. Costa Rica has its own section.
+- `docs/sources/costa-rica-processors.md`: BAC, Banco Nacional, PowerTranz, ONVO, Tilopay and SINPE service facts with their code consequences, used by `@trx-processor-rails`.
+- `docs/guides/PAYMENT_METHOD_SELECTION.md` and `@trx-processor-rails choose`: pick a method and provider, design direct debits, and start building before any affiliation exists.
+- `docs/guides/PAYMENT_CODE_REMEDIATION.md`: fix-spec format and 18 payment defect patterns with fixes and tests.
+- `@trx-compliance-geo region - <country>` and `licensing` modes, wired into the director, router, discovery, audit and sources skills.
+- `trx-fix` skill (19 skills in total): edits application code only when a developer explicitly asks. All other skills stay read-only on application code.
+- PCI SSC FAQ 1588 and 1331 guidance, including in the Layer 1 standard, and Visa's published VAMP thresholds.
+
+### Changed
+- Card numbers are displayed with only the last 4 digits (Layer 1 standard, `@trx-security-pci`). Stricter than the earlier first 6 / last 4.
+
+### Fixed
+- Skills, concept, source catalog and the Layer 2 standard no longer say FATF grey-listing calls for enhanced due diligence. FATF states that it does not.
+- README source count (15, not 14).
+- `framework-verify.sh` no longer fails when Agent OS is a sibling checkout: the cohabitation check ignores the one axioms block that deploy prepends and still compares everything else exactly.
+
 ## [v0.1.0] - 2026-12-31
 
 ### Added

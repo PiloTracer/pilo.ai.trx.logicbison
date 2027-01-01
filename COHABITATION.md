@@ -48,7 +48,7 @@ Rules that follow from the model:
 
 | Directory | Owner | Payment Systems OS may |
 |-----------|-------|------------------------|
-| Application source code (`src/`, `app/`, `infra/`, etc.) | Host project / Agent OS (`.ai`) | **read-only inspection**; never mutate during evaluation (hand off code improvements to `@ai-director` or operator) |
+| Application source code (`src/`, `app/`, `infra/`, etc.) | Host project / Agent OS (`.ai`) | **read-only inspection**; never mutate during evaluation (hand off code improvements to `@ai-director` or operator). `@trx-fix` may edit payment code only on a developer's explicit request |
 | `.work/` | Agent OS | read cross-links; **never write** |
 | `.work.biz/`, `.work.ui/`, `.work.cto/`, `.work.soc/` | Sister frameworks | read cross-links; **never write** |
 | `.work.trx/` | **Payment Systems OS** | read and write freely (advisory reports, coverage, findings, recommendations, session handoff) |

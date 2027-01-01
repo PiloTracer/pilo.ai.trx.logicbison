@@ -60,7 +60,7 @@ Global floor for truth, completion, and attribution: the Axioms block at the top
 Local binding:
 - **Zero-gate advisory policy:** Payment Systems OS defines zero blocking prerequisite gates (`$AI_TRX_SOURCE/skills/SKILL_DEPENDENCIES.md` or `.ai.trx/skills/SKILL_DEPENDENCIES.md`). Every `trx-*` skill runs immediately and degrades gracefully when context is incomplete.
 - **Four-layer separation:** Tag every finding and recommendation with its exact layer (`[L1: Security]`, `[L2: Jurisdiction]`, `[L3: Network]`, `[L4: Processor]`, or `[OPS: Operations]`). Never conflate layers.
-- **Read-only target inspection:** Write advisory outputs only under `.work.trx/`. Hand off code or infrastructure implementation to the operator or `@ai-director`.
+- **Read-only target inspection:** Write advisory outputs only under `.work.trx/`. Hand off code or infrastructure implementation to the operator or `@ai-director`. `trx-fix` is the one exception: it edits application code only when a developer explicitly asks for that fix.
 - **Zero CHD/secret exposure:** Never store PANs, CVVs, Track data, bank account numbers, live API keys, or webhook signing secrets in `.work.trx/`.
 
 ## Required Context Files
@@ -159,7 +159,7 @@ AI_TRX_SOURCE=REPLACE_BASICSOURCE
 
 ## Skills
 
-Reusable payment evaluation skills live under `$AI_TRX_SOURCE/skills/` (thin-client) or `.ai.trx/skills/` (fat-client). All 18 skills are non-blocking and require zero prerequisite gates.
+Reusable payment evaluation skills live under `$AI_TRX_SOURCE/skills/` (thin-client) or `.ai.trx/skills/` (fat-client). All 19 skills are non-blocking and require zero prerequisite gates.
 
 | Skill | Folder | Purpose |
 |-------|--------|---------|
@@ -180,6 +180,7 @@ Reusable payment evaluation skills live under `$AI_TRX_SOURCE/skills/` (thin-cli
 | trx-reconcile-ops | `skills/trx-reconcile-ops/` | Operations: idempotency, webhook signature/ordering/replay safety, payout state machines, 3-way ledger reconciliation |
 | trx-dispute-ops | `skills/trx-dispute-ops/` | Operations: chargeback workflow evaluation, compelling evidence (CE 3.0), pre-dispute alerts, VAMP/ECP ratio management |
 | trx-roadmap | `skills/trx-roadmap/` | Prioritize findings into Quick Wins → Structural Hardening → Strategic Upgrades with safe handoff specs for engineering |
+| trx-fix | `skills/trx-fix/` | Opt-in code fixes: edits payment code only on a developer's explicit request, one bounded change with a test and a way to undo it |
 | trx-review | `skills/trx-review/` | Periodic evaluation of recommendation adoption, measured operational lift, source freshness, and advisory calibration |
 
 ---
@@ -188,7 +189,7 @@ Reusable payment evaluation skills live under `$AI_TRX_SOURCE/skills/` (thin-cli
 
 ### Do NOT Modify Unless Explicitly Asked in the Same Message
 
-- Application source code, infrastructure manifests, and database schemas in this repo (Payment Systems OS is read-only on target app code)
+- Application source code, infrastructure manifests, and database schemas in this repo (Payment Systems OS is read-only on target app code, except `@trx-fix` on explicit request)
 - `package.json`, `docker-compose*.yml`, `Dockerfile.*`, `.env*` (except `.env.example`)
 - `skills/SKILL_DEPENDENCIES.md`, `standards/`, `hooks/`, `templates/` (resolve from framework root: `$AI_TRX_SOURCE/…` or `.ai.trx/…`)
 - The managed `TRX_DESIGN_OS_BEGIN`/`END` block in this file
@@ -228,7 +229,7 @@ Explicit human approval in the **same message** (never standing) is required bef
 /                                (thin-client)
 ├── .cursorrules                 (this file — Payment Systems OS rules + managed block)
 ├── .work.trx/                   (Advisory memory — profile, coverage, findings, recommendations, reports, HANDOFF)
-└── <app code>                   (read-only to Payment Systems OS)
+└── <app code>                   (read-only to Payment Systems OS, except @trx-fix on request)
 
 $AI_TRX_SOURCE/                  (framework root — read-only, shared across repos)
 ├── skills/  standards/  concepts/  docs/  scripts/  templates/

@@ -19,6 +19,8 @@ description: >-
 - **Document clarity contract** (`skills/SKILL_DEPENDENCIES.md`): applies to reports written to `.work.trx/reports/YYYYMMDD-ops-reconcile.md`.
 - **Operator handoff contract** (`skills/SKILL_DEPENDENCIES.md`): mandatory close on every response.
 
+- **Fix specs:** when a finding is a code defect, write the fix in the format of `docs/guides/PAYMENT_CODE_REMEDIATION.md` so a developer can apply and test it directly.
+
 ---
 
 ## Parse invocation

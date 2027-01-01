@@ -46,6 +46,7 @@ description: >-
    - Linked `F-NNN` / `R-NNN` IDs
    - Effort (`S`/`M`/`L`), Reversibility (`two-way`/`one-way`), and **Shadow / Canary / Rollback strategy**
    - Falsifiable success metric + review date
+   - **Fix spec** in the format of `docs/guides/PAYMENT_CODE_REMEDIATION.md`: location, failure, smallest correct change, failing-then-passing test, rollout, data repair
    - Ready-to-use **Engineering Handoff Prompt** for `@ai-director` (or the engineering team) so approved items transition smoothly from advisory to implementation.
 5. **Persist:** write `.work.trx/plans/plan_payment_improvement_YYYYMMDD.md` and update `.work.trx/plans/NEXT.md` (when `.work.trx/` exists).
 

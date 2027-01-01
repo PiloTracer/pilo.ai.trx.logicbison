@@ -14,7 +14,7 @@ Portable, tool-agnostic payment system evaluation and improvement workflows. Eac
 | Rule | Requirement |
 |------|-------------|
 | **Shape** | `trx-{role}` in **kebab-case** |
-| **Prefix** | `trx-` for all 18 skills (infrastructure, discovery, rule layers 1–4, operations, roadmap, review) |
+| **Prefix** | `trx-` for all 19 skills (infrastructure, discovery, rule layers 1–4, operations, roadmap, fixes, review) |
 | **Stable id** | Folder name = `name:` in frontmatter = `@` handle |
 
 ---
@@ -40,6 +40,7 @@ Portable, tool-agnostic payment system evaluation and improvement workflows. Eac
 | trx-reconcile-ops | `trx-reconcile-ops/` | Operations | Idempotency keys, webhook signature/ordering/replay safety, payout state machines, 3-way ledger reconciliation |
 | trx-dispute-ops | `trx-dispute-ops/` | Operations | Chargeback lifecycle, compelling evidence (CE 3.0), pre-dispute alerts, VAMP/ECP monitoring ratios |
 | trx-roadmap | `trx-roadmap/` | Planning | Convert findings into Quick Wins → Structural Hardening → Strategic Upgrades with handoff specs for `@ai-director` |
+| trx-fix | `trx-fix/` | Remediation (opt-in) | Edit payment code only on a developer's explicit request: one bounded change, tested, with a way to undo it |
 | trx-review | `trx-review/` | Lifecycle | Track recommendation adoption, measured operational lift, source freshness, and advisory calibration |
 
 ---
@@ -54,13 +55,16 @@ Portable, tool-agnostic payment system evaluation and improvement workflows. Eac
 | `full` / `quick` / `layer` | Multi-layer or targeted payment system audit (`trx-audit`) |
 | `evaluate` | Run a focused, non-blocking evaluation for one rule layer or operational area |
 | `saq-check` / `script-audit` | Focused PCI SAQ tier or Req 6.4.3 / 11.6.1 checkout script audits (`trx-security-pci`) |
+| `region` / `licensing` | Country or region evaluation and flow-of-funds licence mapping (`trx-compliance-geo`) |
 | `sanctions` / `sca` / `ach` | Focused OFAC/FATF, EBA PSD2/SCA, or US Nacha ACH evaluations (`trx-compliance-geo`) |
 | `3ds` / `mcc` / `disputes` | Focused EMV 3DS 2.2+, MCC/surcharging, or scheme dispute window evaluations (`trx-network-3ds`) |
+| `choose - <need>` | Recommend payment methods and providers before any affiliation or code exists (`trx-processor-rails`) |
 | `wallets` / `payouts` / `restricted-check` | Focused e-wallet, outbound payout, or restricted-business evaluations (`trx-processor-rails`) |
 | `declines` / `retries` | Focused decline taxonomy and smart retry audits (`trx-auth-optimize`) |
 | `idempotency` / `webhooks` / `ledger` | Focused money-movement safety and 3-way reconciliation audits (`trx-reconcile-ops`) |
 | `evidence` / `ratios` | Focused compelling evidence and VAMP/ECP monitoring ratio audits (`trx-dispute-ops`) |
 | `build` / `quick-wins` / `reprioritize` | Build or refine phased improvement roadmaps (`trx-roadmap`) |
+| `fix` / `plan` | Apply one explicitly requested payment code fix, or write its spec without editing (`trx-fix`) |
 | `advise` / `triage` / `compare` | Situational counsel, triage, or option comparison (`trx-advisory`) |
 | `find` / `list` / `add` / `check-freshness` | Official source lookup, catalog listing, addition, and staleness audit (`trx-sources`) |
 | `weekly` / `monthly` / `quarterly` | Periodic adoption, freshness, and recommendation calibration reviews (`trx-review`) |

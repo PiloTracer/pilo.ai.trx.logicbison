@@ -1,27 +1,42 @@
 # HANDOFF — Payment Systems OS Session Bookmark
 
-> **Date:** YYYY-MM-DD
-> **Status:** Not started
-> **Needs:** none (run `@trx-session start` or jump straight into any `@trx-*` evaluation)
+> **Date:** 2027-01-01
+> **Status:** Closed. Changes committed
+> **Needs:** none
 
 ## Current session
 
 | Step | Status |
 |------|--------|
-| | |
+| `trx-fix` opt-in code-fix skill added and registered | Done |
+| Layer 2 standard: FATF black and grey list treatment separated | Done |
+| Layer 1 standard: SAQ A r1 script criterion added | Done |
+| `framework-verify.sh`: cohabitation check ignores only the prepended axioms block | Done |
+| `docs/sources/global-jurisdictions.md` in priority order, with a Costa Rica section | Done. Only rows marked `Read` were checked in primary text |
+| `docs/guides/PAYMENT_CODE_REMEDIATION.md` | Done |
+| Card masking set to last 4 digits only (operator decision) | Done |
+| `docs/guides/PAYMENT_METHOD_SELECTION.md` and the `choose` mode | Done |
+| `docs/sources/costa-rica-processors.md`: BAC, Banco Nacional, PowerTranz, ONVO, Tilopay, SINPE | Done for BAC, ONVO, Tilopay and SINPE; Banco Nacional not read at source |
 
 ## Pending evaluations & follow-ups
 
 | # | Evaluation / Follow-up | Priority |
 |---|------------------------|----------|
-| | | |
+| 1 | Operator is requesting documents: get Banco Nacional's e-commerce technical questionnaire, gateway name and API guide; its site refuses automated fetches | P1 |
+| 2 | Costa Rica: open the official text of Ley 10961 with its CONASSIF rules, and the Hacienda e-invoicing 4.4 annex | P1 |
+| 3 | Peru, Chile (Central Bank), Guatemala and Paraguay sites refuse automated fetches; open them in a browser | P2 |
+| 4 | Get the official PowerTranz guide, and BAC's written answer on direct-debit reversals | P1 |
 
 ## Key advisory observations (locked)
 
 | # | Observation | Layer |
 |---|-------------|-------|
-| | | |
+| 1 | FATF does not call for EDD on grey-listed jurisdictions | L2 |
+| 2 | Costa Rica: merchants may not ask for card data in order to view or capture it, so hosted capture is the safe design | L2 |
+| 3 | The operator has no affiliation yet. Advice must work without one and cover every method, direct debits included | L4 |
+| 4 | Main card banks in Costa Rica: BAC and Banco Nacional. Most banks support SINPE, wires and transfers | L4 |
+| 5 | The 2024 DTR norm and the 2025 regulation disagree on debiting third parties; confirm with the bank | L2 |
 
 ## Next action
 
-`@trx-discover scan`
+`@trx-processor-rails choose - <need>`

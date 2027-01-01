@@ -18,7 +18,8 @@
 | PCI DSS v4.0.1 posture, SAQ A vs A-EP vs D, tokenization, CHD boundaries | **Layer 1: Global Security** | `@trx-security-pci evaluate` · `saq-check` |
 | Client-side payment page scripts & tamper detection (PCI Req 6.4.3 / 11.6.1) | **Layer 1: Global Security** | `@trx-security-pci script-audit` |
 | OFAC sanctions screening (SDN / embargoed regions, inbound & outbound) | **Layer 2: Jurisdiction & Sanctions** | `@trx-compliance-geo sanctions` |
-| FATF Grey/Black list high-risk jurisdiction EDD / AML / KYC triggers | **Layer 2: Jurisdiction & Sanctions** | `@trx-compliance-geo evaluate` |
+| Rules for a specific country or region (licence, safeguarding, authentication, data, local rails) | **Layer 2: Jurisdiction & Sanctions** | `@trx-compliance-geo region - <country>` · `licensing` |
+| FATF Grey/Black list risk treatment / AML / KYC triggers | **Layer 2: Jurisdiction & Sanctions** | `@trx-compliance-geo evaluate` |
 | EU/EEA PSD2 Strong Customer Authentication (SCA) & exemption logic | **Layer 2: Jurisdiction & Sanctions** | `@trx-compliance-geo sca` |
 | US Nacha ACH inbound debits, outbound payouts, WEB validation, Durbin routing | **Layer 2: Jurisdiction & Sanctions** | `@trx-compliance-geo ach` |
 | EMVCo 3DS 2.2+ protocol, deprecated 2.1 usage, frictionless vs challenge flows | **Layer 3: Network & Scheme** | `@trx-network-3ds 3ds` |
@@ -28,6 +29,7 @@
 | Stripe, Stripe Connect, Adyen, PayPal Checkout/Payouts integration review | **Layer 4: Processor Rails** | `@trx-processor-rails evaluate` |
 | E-wallet compatibility (Apple Pay, Google Pay, Alipay, PayPal — one-time vs recurring) | **Layer 4: Processor Rails** | `@trx-processor-rails wallets` |
 | Outbound marketplace payouts, split settlement, disbursement rails | **Layer 4: Processor Rails** | `@trx-processor-rails payouts` |
+| Choose a payment method or provider, direct debits and bank transfers included, before any affiliation | **Layer 4: Processor Rails** | `@trx-processor-rails choose - <need>` |
 | Processor restricted/prohibited business category alignment | **Layer 4: Processor Rails** | `@trx-processor-rails restricted-check` |
 | Authorization rates, soft vs hard decline handling, smart retries, network tokens | **Operations** | `@trx-auth-optimize evaluate` · `declines` · `retries` |
 | Idempotency keys, webhook signatures/replays, 3-way ledger reconciliation | **Operations** | `@trx-reconcile-ops evaluate` · `idempotency` · `webhooks` · `ledger` |
@@ -36,7 +38,8 @@
 | Situational tradeoffs ("should we add a second PSP?", "how to cut PCI scope?") | **Advisory** | `@trx-advisory advise - <situation>` · `compare` · `triage` |
 | Look up or audit freshness of official standards & regulatory docs | **Sources** | `@trx-sources list` · `find - <topic>` · `check-freshness` |
 | Track adopted improvements, measured outcomes, and advisory calibration | **Review** | `@trx-review weekly` · `monthly` · `quarterly` · `status` |
-| Implement recommended code/infrastructure changes in the app | **Engineering (Sister)** | Hand off to `@ai-director` or `@x-director` |
+| Fix one payment defect in the code, on explicit request | **Remediation (opt-in)** | `@trx-fix fix - <target>` · `plan - <target>` |
+| Implement larger code/infrastructure changes in the app | **Engineering (Sister)** | Hand off to `@ai-director` or `@x-director` |
 
 ## Zero-Gate Advisory Policy
 

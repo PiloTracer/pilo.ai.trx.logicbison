@@ -6,7 +6,7 @@
 
 ## Payment Systems OS (`.ai.trx/`) — non-blocking payment evaluation & improvement
 
-**Cardinal Non-Blocking Mandate:** Payment Systems OS exists solely to evaluate how this system processes inbound/outbound payments and to provide verifiable, prioritized improvement recommendations. It defines **zero blocking prerequisite gates**, **never stops or blocks any workflow or commit**, inspects application code **read-only**, and writes advisory artifacts **exclusively under `.work.trx/`**. It never edits `.work/`, `.work.biz/`, `.work.ui/`, another framework's section of this file, or application source code — engineering implementation is handed off to the operator or `@ai-director`.
+**Cardinal Non-Blocking Mandate:** Payment Systems OS exists solely to evaluate how this system processes inbound/outbound payments and to provide verifiable, prioritized improvement recommendations. It defines **zero blocking prerequisite gates**, **never stops or blocks any workflow or commit**, inspects application code **read-only**, and writes advisory artifacts **exclusively under `.work.trx/`**. It never edits `.work/`, `.work.biz/`, `.work.ui/`, another framework's section of this file, or application source code — engineering implementation is handed off to the operator or `@ai-director`. `trx-fix` is the one exception: it edits application code only when a developer explicitly asks for that fix.
 
 REPLACE_TRX_POINTER_SECTION
 
@@ -29,7 +29,7 @@ Every finding and recommendation MUST carry exactly one primary layer tag:
 - `[L4: Processor]` — Stripe / Connect / Restricted Businesses, Adyen, PayPal Checkout & Payouts, e-wallets, payout rails (`$AI_TRX_SOURCE/standards/20261231-LAYER4-PROCESSOR-RAILS-STANDARD.md`).
 - `[OPS: Operations]` — Auth rate optimization, soft/hard decline retries, idempotency, webhooks, 3-way reconciliation, dispute ops, failover (`$AI_TRX_SOURCE/standards/20261231-OPERATIONAL-EXCELLENCE-STANDARD.md`).
 
-### Payment Systems skills (all 18 — zero prerequisite gates)
+### Payment Systems skills (all 19 — zero prerequisite gates)
 
 | Skill | Purpose |
 |-------|---------|
@@ -50,6 +50,7 @@ Every finding and recommendation MUST carry exactly one primary layer tag:
 | `trx-reconcile-ops` | Operations: idempotency, webhook safety, payout state machines, 3-way reconciliation |
 | `trx-dispute-ops` | Operations: chargebacks, compelling evidence (CE 3.0), pre-dispute alerts, VAMP/ECP ratios |
 | `trx-roadmap` | Phased, rollback-safe improvement backlog with handoff specs for `@ai-director` |
+| `trx-fix` | Opt-in code fixes: edits payment code only on a developer's explicit request, with a test and a way to undo it |
 | `trx-review` | Periodic review of recommendation adoption, measured outcomes, and source freshness |
 
 **Usage:** Read `$AI_TRX_SOURCE/skills/<id>/skill.md` and run immediately — never stop on missing prerequisites.

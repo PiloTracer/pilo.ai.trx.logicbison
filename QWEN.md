@@ -9,8 +9,8 @@ The root **is** the Payment Systems OS (`.ai.trx`) framework tree (self-hosted s
 - No `.ai.trx/` prefix here. Docs showing `.ai.trx/skills/...` mean `skills/...` in this repo. In consumer projects the prefix (or `$AI_TRX_SOURCE/`) is real.
 - Repo role is **source** when `skills/trx-session/skill.md` sits at the repo root, **target** otherwise.
 - Pure Markdown + bash: no application runtime, no database, no containers.
-- **18 skills** under `skills/`, every id `trx-` prefixed.
-- **Cardinal invariant:** strictly advisory, evaluation-only, **zero blocking gates**, **never stops or blocks anything**.
+- **19 skills** under `skills/`, every id `trx-` prefixed.
+- **Cardinal invariant:** strictly advisory, evaluation-only (except `trx-fix`, which edits code only on explicit request), **zero blocking gates**, **never stops or blocks anything**.
 
 ## `@trx-<skill> <args>` = framework skill, not a tool skill
 

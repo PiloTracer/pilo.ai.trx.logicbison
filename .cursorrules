@@ -60,7 +60,7 @@ Global floor for truth, completion, and attribution: the Axioms block at the top
 Local binding:
 - **Zero-gate advisory policy:** Payment Systems OS defines zero blocking prerequisite gates (`skills/SKILL_DEPENDENCIES.md`). Every `trx-*` skill runs immediately and degrades gracefully when context is incomplete.
 - **Four-layer separation:** Tag every finding and recommendation with its exact layer (`[L1: Security]`, `[L2: Jurisdiction]`, `[L3: Network]`, `[L4: Processor]`, or `[OPS: Operations]`). Never conflate layers (`CONVENTIONS.md` § 2).
-- **Read-only target inspection:** Write advisory outputs only under `.work.trx/`. Hand off code or infrastructure implementation to the operator or `@ai-director`.
+- **Read-only target inspection:** Write advisory outputs only under `.work.trx/`. Hand off code or infrastructure implementation to the operator or `@ai-director`. `trx-fix` is the one exception: it edits application code only when a developer explicitly asks for that fix.
 - **Zero CHD/secret exposure:** Never store PANs, CVVs, Track data, bank account numbers, live API keys, or webhook signing secrets in `.work.trx/`.
 
 ## Required Context Files
@@ -164,7 +164,7 @@ AI_TRX_SOURCE=REPLACE_BASICSOURCE
 
 ## Skills
 
-Reusable payment evaluation skills live under `skills/` (or `$AI_TRX_SOURCE/skills/` in thin-client mode). All 18 skills are non-blocking and require zero prerequisite gates.
+Reusable payment evaluation skills live under `skills/` (or `$AI_TRX_SOURCE/skills/` in thin-client mode). All 19 skills are non-blocking and require zero prerequisite gates.
 
 | Skill | Folder | Purpose |
 |-------|--------|---------|
@@ -185,6 +185,7 @@ Reusable payment evaluation skills live under `skills/` (or `$AI_TRX_SOURCE/skil
 | trx-reconcile-ops | `skills/trx-reconcile-ops/` | Operations: idempotency, webhook signature/ordering/replay safety, payout state machines, 3-way ledger reconciliation |
 | trx-dispute-ops | `skills/trx-dispute-ops/` | Operations: chargeback workflow evaluation, compelling evidence (CE 3.0), pre-dispute alerts, VAMP/ECP ratio management |
 | trx-roadmap | `skills/trx-roadmap/` | Prioritize findings into Quick Wins → Structural Hardening → Strategic Upgrades with safe handoff specs for engineering |
+| trx-fix | `skills/trx-fix/` | Opt-in code fixes: edits payment code only on a developer's explicit request, one bounded change with a test and a way to undo it |
 | trx-review | `skills/trx-review/` | Periodic evaluation of recommendation adoption, measured operational lift, source freshness, and advisory calibration |
 
 **Usage:** When a task matches a skill, read its `skill.md` and follow the workflow. Never stop on missing prerequisites.
@@ -195,7 +196,7 @@ Reusable payment evaluation skills live under `skills/` (or `$AI_TRX_SOURCE/skil
 
 ### Do NOT Modify Unless Explicitly Asked in the Same Message
 
-- Application source code, infrastructure manifests, and database schemas in a consumer repo (Payment Systems OS is read-only on target app code)
+- Application source code, infrastructure manifests, and database schemas in a consumer repo (Payment Systems OS is read-only on target app code, except `@trx-fix` on explicit request)
 - `package.json`, `docker-compose*.yml`, `Dockerfile.*`, `.env*` (except `.env.example`)
 - `skills/SKILL_DEPENDENCIES.md`
 - `standards/` (binding rule-layer standards)
@@ -238,7 +239,7 @@ Explicit human approval in the **same message** (never standing) is required bef
 ```text
 /
 ├── .cursorrules              (this file — AI agent rules)
-├── skills/                   (Payment Systems OS skills — 18 non-blocking skills)
+├── skills/                   (Payment Systems OS skills — 19 non-blocking skills)
 ├── standards/                (Binding rule-layer + operational standards)
 ├── concepts/                 (12 payment domain playbooks: TRX-01..TRX-12)
 ├── docs/                     (Verified sources catalog, guides, adoption docs)

@@ -9,7 +9,7 @@ If your repository already uses Agent OS (`.ai`) for software engineering and/or
 
 | Framework | Memory dir | Role | Hands off to |
 |-----------|-----------|------|--------------|
-| **Payment Systems OS (`.ai.trx`)** | `.work.trx/` | Read-only evaluation of payment security, compliance, network rules, processor rails, and operational performance; produces prioritized improvement recommendations | `@ai-director` (to implement code/infra changes) · `@biz-director` (for pricing/commercial model shifts) |
+| **Payment Systems OS (`.ai.trx`)** | `.work.trx/` | Evaluation (read-only, apart from opt-in `@trx-fix` code fixes) of payment security, compliance, network rules, processor rails, and operational performance; produces prioritized improvement recommendations | `@ai-director` (to implement code/infra changes) · `@biz-director` (for pricing/commercial model shifts) |
 | **Agent OS (`.ai`)** | `.work/` | Feature design, code implementation, DB migrations, tests, and deployment | `@trx-director` (for payment-layer evaluation before/after shipping payment changes) |
 | **Business OS (`.ai.biz`)** | `.work.biz/` | Strategy, pricing model, go-to-market, sales pipeline | `@trx-director` (when pricing, geography, or marketplace monetization introduces payment constraints) |
 

@@ -4,11 +4,12 @@
 
 <a id="non-blocking-advisory-contract"></a>
 
-Payment Systems OS (`.ai.trx`) defines **zero prerequisite gates**. Every `trx-*` skill is strictly advisory and evaluation-only:
+Payment Systems OS (`.ai.trx`) defines **zero prerequisite gates**. Every `trx-*` skill is strictly advisory, and every skill except `trx-fix` is evaluation-only:
 
 1. **Never block or stop.** No `trx-*` skill may emit a prerequisite gate refusal (`BLOCKED (prerequisite)`) or refuse to evaluate because `.work.trx/`, `system-profile.md`, a processor matrix, or production metrics are missing.
 2. **Degrade gracefully.** When upstream artifacts are missing, inspect whatever code, config, docs, or operator description is available, mark missing facts explicitly as `Unknown` or `Assumption`, deliver actionable recommendations on observable surfaces, and list optional follow-up inputs.
 3. **Read-only on target application code.** Evaluation skills never edit application source code, database schemas, infrastructure manifests, or CI pipelines. All advisory outputs write strictly under `.work.trx/`.
+   - **Opt-in edit exception:** `trx-fix` may edit application code when a developer explicitly asks for that fix in the conversation, and only what the request covers. Findings, audits and recommendations are never a request by themselves. Commits, pushes, deploys, live-data changes, new dependencies and deletions each need their own explicit request.
 4. **Never conflate the four rule layers.** Every finding and recommendation tags one primary layer (`[L1: Security]`, `[L2: Jurisdiction]`, `[L3: Network]`, `[L4: Processor]`, or `[OPS: Operations]`) and cites Grade `A`–`D` sources from `docs/sources/verified-sources.md` (or marks unverified items `Unverified`).
 5. **Zero CHD/secret exposure.** Never write PANs, CVVs, Track data, raw bank account numbers, live API keys, or webhook signing secrets into `.work.trx/`.
 6. **Non-blocking hooks & coverage.** `.work.trx/coverage.md` is purely informational; `hooks/pre-commit` is strictly warn-only (always exits `0`).
@@ -74,7 +75,8 @@ Every skill below can be invoked **directly in any order**. Recommended sequenci
         │
         ▼
   @trx-roadmap build                     (phased Quick Wins → Structural → Strategic backlog)
-        │  └─► Hand off approved engineering work to @ai-director / @x-director
+        │  ├─► [Optional, on request] @trx-fix fix    (one bounded, tested code fix)
+        │  └─► Hand off larger engineering work to @ai-director / @x-director
         ▼
   @trx-review monthly | quarterly        (score adopted improvements, lift, source freshness)
 ```

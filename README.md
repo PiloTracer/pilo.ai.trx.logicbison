@@ -5,7 +5,7 @@
 
 > Payment systems accumulate silent risks: creeping PCI scope, outdated 3DS flows, conflated scheme vs. processor rules, unmonitored ACH returns, broken webhook reconciliation, and avoidable soft declines. **Payment Systems OS (`.ai.trx`)** evaluates how your payment system actually operates today and delivers verifiable, prioritized improvement recommendations — **and it never stops or blocks anything.**
 
-**Core Mandate (Non-Blocking Advisory Only):** Payment Systems OS exists solely to inspect, evaluate, and recommend improvements to payment systems. It has **zero blocking prerequisite gates**, **zero stop-work hooks**, and **never mutates target application code or blocks deploys, builds, commits, or transactions**. Every finding is advisory, evidence-graded, and separated cleanly by rule layer.
+**Core Mandate (Non-Blocking Advisory Only):** Payment Systems OS exists to inspect, evaluate, and recommend improvements to payment systems. It has **zero blocking prerequisite gates**, **zero stop-work hooks**, and **never blocks deploys, builds, commits, or transactions**. Evaluations never change your application code; the opt-in `@trx-fix` skill does so only when a developer explicitly asks. Every finding is advisory, evidence-graded, and separated cleanly by rule layer.
 
 **Platform:** Developed and verified on **Linux** (bash, git, rsync, perl, python3). Shell scripts and docs assume a POSIX environment. Run `bash scripts/framework-verify.sh` to confirm the baseline toolchain and wiring on your host.
 
@@ -33,9 +33,9 @@ Or run evaluations immediately in chat (no bootstrap gate required):
 
 ## What you get
 
-- **18 skills** (`@trx-*`) — zero prerequisite gates; run any evaluation at any time, even on an unbootstrapped repository.
+- **19 skills** (`@trx-*`) — zero prerequisite gates; run any evaluation at any time, even on an unbootstrapped repository.
 - **Four-layer rule separation** — strict boundaries between Global Security (Layer 1), Jurisdiction & Sanctions (Layer 2), Network & Scheme (Layer 3), and Processor / E-Wallets / Payouts (Layer 4), plus cross-cutting Payment Operations, so the AI never conflates a Stripe policy with a PCI mandate or a Visa rule with an OFAC statute.
-- **Verifiable primary sources** — grounded in 14 official specification portals and regulatory libraries in [`docs/sources/verified-sources.md`](docs/sources/verified-sources.md), with `A`–`D` evidence grading and freshness windows.
+- **Verifiable primary sources** — grounded in 15 official specification portals and regulatory libraries in [`docs/sources/verified-sources.md`](docs/sources/verified-sources.md), with `A`–`D` evidence grading and freshness windows, plus a country-by-country [jurisdiction atlas](docs/sources/global-jurisdictions.md).
 - **`.work.trx/`** — isolated advisory memory: system profile, payment flow maps, dated audit reports, coverage ledger (`coverage.md`), findings register, and a scored recommendation ledger (`recommendations/RECOMMENDATIONS.md`) so advice improves over time.
 - **Cardholder Data (CHD) zero-exposure hygiene** — never stores PANs, CVVs, Track data, bank account numbers, or live secret keys in `.work.trx/`.
 - **Coexists peacefully with sister frameworks** — a project already running Agent OS (`.ai`), Business OS (`.ai.biz`), or UI Design OS (`.ai.ui`) keeps its `.cursorrules`; Payment Systems OS appends one managed block (`<!-- TRX_DESIGN_OS_BEGIN -->` … `<!-- TRX_DESIGN_OS_END -->`) and never touches anything outside it (see [`COHABITATION.md`](COHABITATION.md)).
@@ -82,7 +82,8 @@ Payment Systems OS never blocks work. Missing context degrades gracefully into e
         │  Produces: dated report in .work.trx/reports/ + findings + recommendations
         ▼
   @trx-roadmap build               (prioritized Quick Wins → Structural → Strategic)
-        │  Hand off approved improvements to the operator or @ai-director
+        │  Hand off approved improvements to the operator or @ai-director,
+        │  or ask for one bounded, tested fix with @trx-fix
         ▼
   @trx-review monthly / quarterly  (score adoption, measured lift, source freshness)
 ```
@@ -91,7 +92,7 @@ Payment Systems OS never blocks work. Missing context degrades gracefully into e
 
 ## Skills at a glance
 
-All **18** skills live under [`skills/`](skills/README.md) (18 skills in total). Invoke as `@<skill-id>` plus a mode. Every skill is non-blocking.
+All **19** skills live under [`skills/`](skills/README.md) (19 skills in total). Invoke as `@<skill-id>` plus a mode. Every skill is non-blocking.
 
 | Skill | One line | Typical invoke |
 |-------|----------|----------------|
@@ -107,11 +108,12 @@ All **18** skills live under [`skills/`](skills/README.md) (18 skills in total).
 | **trx-security-pci** | Layer 1 evaluation: PCI DSS v4.0.1, SAQ scoping, tokenization, script integrity, CHD hygiene | `evaluate` · `saq-check` · `script-audit` · `status` |
 | **trx-compliance-geo** | Layer 2 evaluation: OFAC sanctions, FATF lists, EBA PSD2/SCA, Nacha ACH, Durbin routing | `evaluate` · `sanctions` · `sca` · `ach` · `status` |
 | **trx-network-3ds** | Layer 3 evaluation: EMV 3DS 2.2+, Visa/MC/Amex programs, liability shift, MCCs, surcharging | `evaluate` · `3ds` · `mcc` · `disputes` · `status` |
-| **trx-processor-rails** | Layer 4 evaluation: Stripe/Adyen/PayPal, restricted businesses, e-wallets, outbound payouts | `evaluate` · `wallets` · `payouts` · `restricted-check` · `status` |
+| **trx-processor-rails** | Layer 4 evaluation: Stripe/Adyen/PayPal, restricted businesses, e-wallets, outbound payouts, payment-method choice | `evaluate` · `choose` · `wallets` · `payouts` · `restricted-check` · `status` |
 | **trx-auth-optimize** | Evaluate authorization rates, soft/hard decline retries, network tokens, local acquiring | `evaluate` · `declines` · `retries` · `status` |
 | **trx-reconcile-ops** | Evaluate idempotency, webhook safety, payout state machines, and 3-way ledger reconciliation | `evaluate` · `idempotency` · `webhooks` · `ledger` · `status` |
 | **trx-dispute-ops** | Evaluate chargeback defense, compelling evidence, dispute ratios, and VAMP/ECP exposure | `evaluate` · `evidence` · `ratios` · `status` |
 | **trx-roadmap** | Convert findings into a safe, phased improvement plan with handoff specs for engineering | `build` · `quick-wins` · `reprioritize` · `status` |
+| **trx-fix** | Opt-in code fixes: edits payment code only when a developer explicitly asks, with a test and a way to undo it | `fix - <target>` · `plan - <target>` · `status` |
 | **trx-review** | Periodic review of recommendation adoption, measured operational outcomes, and source freshness | `weekly` · `monthly` · `quarterly` · `status` |
 
 Advisory workflow map and contracts: [`skills/SKILL_DEPENDENCIES.md`](skills/SKILL_DEPENDENCIES.md).
