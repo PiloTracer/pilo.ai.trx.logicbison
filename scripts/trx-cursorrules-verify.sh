@@ -77,7 +77,7 @@ looks_like_trx_pointer() {
   base="$(basename "$p")"
   [[ "$base" == pilo.ai.trx.* || "$base" == ai.trx.* ]] && return 0
   sib="$(dirname "$p")"
-  [[ -d "$sib" ]] && compgen -G "$sib"/*trx*/skills/trx-deploy-basic/skill.md >/dev/null 2>&1 && return 0
+  [[ -d "$sib" ]] && compgen -G "$sib"/*/skills/trx-deploy-basic/skill.md >/dev/null 2>&1 && return 0
   return 1
 }
 

@@ -7,6 +7,8 @@ The format follows Keep a Changelog and Semantic Versioning.
 ## [Unreleased]
 
 ### Added
+- Orchestrated invocation contract (`skills/SKILL_DEPENDENCIES.md`): `@x-director` in Agent OS calls `@trx-director` with `[via x-director]` and gets a fixed `## trx result` block back. No deploy into the target is needed, and the request is never routed back.
+- `sister-discovery.sh` is now the same file as in Agent OS. It finds renamed checkouts by contents, refuses ambiguous matches, and has `resolve` and `list` commands.
 - `docs/sources/global-jurisdictions.md`: payment regulators and instruments by region in priority order (Costa Rica, Latin America, Europe, Asia, United States, then the rest), with a check mark per row and a change calendar. Costa Rica has its own section.
 - `docs/sources/costa-rica-processors.md`: BAC, Banco Nacional, PowerTranz, ONVO, Tilopay and SINPE service facts with their code consequences, used by `@trx-processor-rails`.
 - `docs/guides/PAYMENT_METHOD_SELECTION.md` and `@trx-processor-rails choose`: pick a method and provider, design direct debits, and start building before any affiliation exists.
@@ -19,6 +21,7 @@ The format follows Keep a Changelog and Semantic Versioning.
 - Card numbers are displayed with only the last 4 digits (Layer 1 standard, `@trx-security-pci`). Stricter than the earlier first 6 / last 4.
 
 ### Fixed
+- `trx-cursorrules-verify.sh` recognises a stale pointer when this checkout has been renamed to a folder without `trx` in its name.
 - Skills, concept, source catalog and the Layer 2 standard no longer say FATF grey-listing calls for enhanced due diligence. FATF states that it does not.
 - README source count (15, not 14).
 - `framework-verify.sh` no longer fails when Agent OS is a sibling checkout: the cohabitation check ignores the one axioms block that deploy prepends and still compares everything else exactly.

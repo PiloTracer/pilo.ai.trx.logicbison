@@ -53,6 +53,34 @@ Enforcement: `scripts/framework-verify.sh` checks all doc-generating skills refe
 
 ---
 
+## Orchestrated invocation contract (called by `@x-director`)
+
+<a id="orchestrated-invocation-contract"></a>
+
+Applies when a request arrives with the prefix `[via x-director]`. Agent OS (`.ai`) is the orchestrator; this framework evaluates and recommends.
+
+1. **Start at once.** The orchestrator already confirmed the plan. Do not ask for a second confirmation and do not require a deploy, `.work.trx/`, or a `TRX_DESIGN_OS` block in the target.
+2. **Paths.** `skills/`, `standards/`, `concepts/`, `docs/` and `scripts/` resolve from this framework's root. `.work.trx/` and application code resolve from the target repo.
+3. **Do not bounce.** Never send the same request back to `@x-director`. Name work for another framework under `Engineering handoff` and return.
+4. **Edits.** Same opt-in rule as always: `@trx-fix` runs only when the operator's own words ask for that fix. The orchestrator's prefix is not a request to edit. In a repo that uses Agent OS, its touch-scope, protected-file and test rules also apply.
+5. **Return this block** instead of the Operator handoff close. The orchestrator owns the turn-ending close, so put approvals and questions in the block:
+
+```markdown
+## trx result
+**Request:** "<verbatim request without the prefix>"
+**Skills run:** @trx-<skill> <mode>, ...
+**Findings:** <F-NNN or "-"> · <[layer tag]> · <P0-P3> · <one line> · <path:L<n> or Unknown> · <source grade or Unverified>
+**Recommendations:** <R-NNN or "-"> · <one line> · <effort S/M/L> · <@trx-fix | @ai-director | operator decision>
+**Engineering handoff:** <fix spec path or inline spec per docs/guides/PAYMENT_CODE_REMEDIATION.md | none>
+**Needs operator:** <approvals, questions, counsel or QSA checks | none>
+**Saved to:** <.work.trx/... paths | not saved (no .work.trx/)>
+**Not checked:** <what was not evaluated or tested | none>
+```
+
+Nothing in this block blocks the orchestrator. `P0` means tell the operator first, not stop.
+
+---
+
 ## Recommended Advisory Flow (Informational — Zero Gates)
 
 Every skill below can be invoked **directly in any order**. Recommended sequencing simply maximizes context richness:

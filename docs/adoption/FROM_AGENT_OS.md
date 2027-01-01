@@ -13,6 +13,13 @@ If your repository already uses Agent OS (`.ai`) for software engineering and/or
 | **Agent OS (`.ai`)** | `.work/` | Feature design, code implementation, DB migrations, tests, and deployment | `@trx-director` (for payment-layer evaluation before/after shipping payment changes) |
 | **Business OS (`.ai.biz`)** | `.work.biz/` | Strategy, pricing model, go-to-market, sales pipeline | `@trx-director` (when pricing, geography, or marketplace monetization introduces payment constraints) |
 
+## How Agent OS finds and calls this framework
+
+- **Discovery:** Agent OS runs `scripts/sister-discovery.sh`. The usual folder names are tried first. A renamed folder is recognised by `skills/README.md` + `skills/trx-director/skill.md`, as long as it sits beside the Agent OS checkout. Keep those two paths. Anywhere else, set `AI_TRX_SOURCE=<path>` (environment or the target's `.cursorrules`).
+- **Check it:** `bash <agent-os>/scripts/sister-discovery.sh resolve trx` prints the path. Exit 1 means not installed, 3 means two checkouts match.
+- **Calling:** `@x-director` sends payment requests to `@trx-director` with the prefix `[via x-director]` and gets a `## trx result` block back (`skills/SKILL_DEPENDENCIES.md` § Orchestrated invocation contract). No deploy into the target repo is needed for this.
+- **Building payment code:** `@trx-director` advises, `@ai-director` builds the accepted items, `@trx-director` re-checks.
+
 ## Non-destructive installation
 
 From the Payment Systems OS source repository (thin-client recommended):

@@ -33,6 +33,7 @@ Free-text match — capture the operator's full request verbatim.
 | `@trx-director - EU card conversion dropped after turning on 3DS` | `@trx-compliance-geo sca` (`[L2]`) + `@trx-network-3ds 3ds` (`[L3]`) + `@trx-auth-optimize evaluate` (`[OPS]`) |
 | `@trx-director - should we add Adyen alongside Stripe?` | `@trx-advisory compare - Stripe vs Adyen multi-PSP` |
 | `@trx-director - implement the idempotency fix in our Node checkout service` | `@trx-fix fix - checkout idempotency` (`[OPS: Operations]`), citing the `R-NNN` spec when one exists |
+| `@trx-director - [via x-director] <request>` | Called by Agent OS: route as usual, then return the `## trx result` block (`skills/SKILL_DEPENDENCIES.md` § Orchestrated invocation contract) |
 | `@trx-director help` | Display the intent routing table below |
 
 ---
@@ -93,4 +94,5 @@ If a payment request matches no single row cleanly:
 ## Completion
 
 - Update `.work.trx/context/HANDOFF.md` and `.work.trx/plans/NEXT.md` if `.work.trx/` exists and state changed.
-- **Operator handoff:** close per the Operator handoff contract in `skills/SKILL_DEPENDENCIES.md` (Form A single line when nothing is needed; otherwise numbered `**Needs your approval:**` with `path:L<n>`, numbered `**Needs your answer:**`, and one `**Next step:**`).
+- **Called with `[via x-director]`:** return the `## trx result` block from `skills/SKILL_DEPENDENCIES.md` § Orchestrated invocation contract and stop. Do not route the request back.
+- **Operator handoff (called directly):** close per the Operator handoff contract in `skills/SKILL_DEPENDENCIES.md` (Form A single line when nothing is needed; otherwise numbered `**Needs your approval:**` with `path:L<n>`, numbered `**Needs your answer:**`, and one `**Next step:**`).

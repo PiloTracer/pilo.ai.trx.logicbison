@@ -220,6 +220,34 @@ for tok in AI_PATH AI_BIZ_PATH AI_UI_PATH AI_SOC_PATH AI_CTO_PATH AI_FLUTTER_PAT
 done
 ok "sister-discovery + 8-row Frameworks registry + template tokens wired"
 
+note "Orchestration by Agent OS (discovery signature + result contract)"
+[[ -f "$AI_ROOT/skills/README.md" && -f "$AI_ROOT/skills/trx-director/skill.md" ]] \
+  && ok "discovery signature present (skills/trx-director/skill.md)" \
+  || die "discovery signature missing: a renamed checkout would be invisible to Agent OS"
+grep -q '^## Orchestrated invocation contract' "$AI_ROOT/skills/SKILL_DEPENDENCIES.md" \
+  && grep -q '^## trx result' "$AI_ROOT/skills/SKILL_DEPENDENCIES.md" \
+  && grep -qF 'Orchestrated invocation contract' "$AI_ROOT/skills/trx-director/skill.md" \
+  && ok "trx-director returns the '## trx result' block to @x-director" \
+  || die "Orchestrated invocation contract not wired into trx-director"
+RN="$(mktemp -d)"; RN="$(cd "$RN" && pwd -P)"
+mkdir -p "$RN/engine/skills/ai-director" "$RN/pay/scripts"
+touch "$RN/engine/skills/README.md" "$RN/engine/skills/ai-director/skill.md"
+found="$(source "$AI_ROOT/scripts/sister-discovery.sh"; find_agent_os_dir "$RN/pay" "$RN" || true)"
+[[ "$found" == "$RN/engine" ]] \
+  && ok "renamed Agent OS checkout found by contents" \
+  || die "renamed Agent OS checkout not found (got '${found:-<none>}')"
+rm -rf "$RN"
+if [[ "$IN_GIT" -eq 1 ]]; then
+  ao_dir="$(source "$AI_ROOT/scripts/sister-discovery.sh"; find_agent_os_dir "$AI_ROOT" "$AI_ROOT/.." || true)"
+  if [[ -z "$ao_dir" ]]; then
+    echo "    info: Agent OS not beside this checkout, shared-library comparison skipped"
+  elif cmp -s "$ao_dir/scripts/sister-discovery.sh" "$AI_ROOT/scripts/sister-discovery.sh"; then
+    ok "sister-discovery.sh is identical to Agent OS"
+  else
+    echo "    WARN: sister-discovery.sh differs from $ao_dir — copy the Agent OS version"
+  fi
+fi
+
 note "Bootstrap ↔ WORK_DIRS and WORK_FILES manifest sync"
 bootstrap_dirs="$(sed -n 's/^for dir in \(.*\); do$/\1/p' "$AI_ROOT/templates/bootstrap.sh" | tr ' ' '\n' | sort -u)"
 work_dirs="$(sed -n '/^WORK_DIRS=(/,/^)/p' "$AI_ROOT/scripts/trx-deploy-basic.sh" \

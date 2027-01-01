@@ -13,4 +13,5 @@ Don't want to remember skill names? Describe your payment system or concern in p
 **Cross-framework routing:**
 - Need one bounded payment fix in the code? → `@trx-fix fix - <finding or path>`
 - Need larger engineering changes after reviewing `@trx-*` recommendations? → `@ai-director - <implement R-NNN>`
+- Called by Agent OS? `@x-director` prefixes the request `[via x-director]` and receives a `## trx result` block.
 - Need work spanning Payment Systems OS + Agent OS + Business OS? → `@x-director - <describe full goal>`

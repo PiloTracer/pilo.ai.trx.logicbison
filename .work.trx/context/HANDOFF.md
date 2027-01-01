@@ -1,7 +1,7 @@
 # HANDOFF — Payment Systems OS Session Bookmark
 
 > **Date:** 2027-01-01
-> **Status:** Closed. Changes committed
+> **Status:** Open. Agent OS integration changes are uncommitted
 > **Needs:** none
 
 ## Current session
@@ -17,6 +17,7 @@
 | Card masking set to last 4 digits only (operator decision) | Done |
 | `docs/guides/PAYMENT_METHOD_SELECTION.md` and the `choose` mode | Done |
 | `docs/sources/costa-rica-processors.md`: BAC, Banco Nacional, PowerTranz, ONVO, Tilopay, SINPE | Done for BAC, ONVO, Tilopay and SINPE; Banco Nacional not read at source |
+| Agent OS integration: orchestrated invocation contract, shared `sister-discovery.sh`, renamed-folder support | Done, uncommitted |
 
 ## Pending evaluations & follow-ups
 
@@ -39,4 +40,6 @@
 
 ## Next action
 
-`@trx-processor-rails choose - <need>`
+In this repository: add the Banco Nacional and PowerTranz documents to `docs/sources/costa-rica-processors.md` when they arrive.
+
+Evaluation skills run inside client projects, not here. Connect one with `bash scripts/trx-deploy-basic.sh <client-path>`, then run the skill there.
