@@ -84,7 +84,7 @@ render_block() {
 EOF
   else
     cat > "$ptr" <<EOF
-**Payment Systems OS source (thin-client — written by \`@trx-deploy-basic\`):**
+**Payment Systems OS source (thin-client — configured via \`@trx-deploy-basic\`):**
 
 AI_TRX_SOURCE=REPLACE_BASICSOURCE
 

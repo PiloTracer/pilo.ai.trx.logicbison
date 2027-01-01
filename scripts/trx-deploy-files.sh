@@ -78,30 +78,34 @@ echo "=== trx-deploy-files → $DEST_DIR ==="
 echo "  source: $TRX_ROOT"
 echo "  mode:   $MODE (no-overwrite by default)"
 
-EXCLUDE_REGEX='^(\.git/|\.github/|\.gitignore$|\.gitattributes$|\.cursorrules$|\.vscode/|\.work\.trx/|\.tmp/|tmp/|reasonix\.toml$|scripts/trx-deploy-files\.sh$|scripts/trx-deploy-basic\.sh$|scripts/trx-cursorrules-verify\.sh$)'
+# Use the same reviewed file list for Git checkouts and unpacked releases.
+# Never discover payload files by walking a developer's working directory.
+MANIFEST="$TRX_ROOT/scripts/trx-vendor-files.txt"
+python3 - "$TRX_ROOT" "$MANIFEST" <<'PYEOF'
+from pathlib import Path
+import sys
 
-TMP_LIST="$(mktemp)"
+root, manifest = map(Path, sys.argv[1:])
+if manifest.resolve() != manifest or not manifest.is_file():
+    sys.exit("ERROR: unsafe or missing vendor manifest")
+files = manifest.read_text(encoding="utf-8").splitlines()
+if not files or len(set(files)) != len(files):
+    sys.exit("ERROR: empty or duplicate vendor manifest entries")
+for name in files:
+    path = root / name
+    parts = Path(name).parts
+    if name.startswith(".quick/"):
+        parts = parts[1:]
+    if (not name or name.startswith(("/", "#", ";")) or str(Path(name)) != name
+            or any(part.startswith(".") for part in parts)
+            or path.resolve() != path or not path.is_file()):
+        sys.exit(f"ERROR: unsafe or missing vendor file: {name!r}")
+PYEOF
+
 MERGE_CANDS="$(mktemp)"
-trap 'rm -f "$TMP_LIST" "$MERGE_CANDS"' EXIT
+trap 'rm -f "$MERGE_CANDS"' EXIT
 
-if (cd "$TRX_ROOT" && git rev-parse --is-inside-work-tree >/dev/null 2>&1); then
-  ( cd "$TRX_ROOT" \
-    && git ls-files --cached --others --exclude-standard \
-    | { grep -vE "$EXCLUDE_REGEX" || true; } \
-    | while IFS= read -r rel; do
-        [[ -n "$rel" && -e "$rel" ]] && printf '%s\n' "$rel"
-      done \
-  ) > "$TMP_LIST"
-else
-  ( cd "$TRX_ROOT" \
-    && find . -type f \
-    | sed 's#^\./##' \
-    | { grep -vE "$EXCLUDE_REGEX" || true; } \
-    | sort \
-  ) > "$TMP_LIST"
-fi
-
-COUNT="$(wc -l < "$TMP_LIST" | tr -d ' ')"
+COUNT="$(wc -l < "$MANIFEST" | tr -d ' ')"
 mkdir -p "$DEST_DIR"
 
 SKIPPED=0
@@ -114,13 +118,13 @@ if [[ "$MODE" != "force" ]]; then
         echo "$rel" >> "$MERGE_CANDS"
       fi
     fi
-  done < "$TMP_LIST"
+  done < "$MANIFEST"
 fi
 
 if [[ "$MODE" == "force" ]]; then
-  rsync -rlptD --files-from="$TMP_LIST" "$TRX_ROOT"/ "$DEST_DIR"/
+  rsync -pt --files-from="$MANIFEST" "$TRX_ROOT"/ "$DEST_DIR"/
 else
-  rsync -rlptD --ignore-existing --files-from="$TMP_LIST" "$TRX_ROOT"/ "$DEST_DIR"/
+  rsync -pt --ignore-existing --files-from="$MANIFEST" "$TRX_ROOT"/ "$DEST_DIR"/
 fi
 
 COPIED=$((COUNT - SKIPPED))

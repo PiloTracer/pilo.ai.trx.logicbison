@@ -4,7 +4,7 @@
 REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 
 TMPFILE="$1.tmp"
-grep -viE '^Co-authored-by:' "$1" > "$TMPFILE" || true
+grep -viE '^[[:space:]]*Co-authored-by[[:space:]]*:' "$1" > "$TMPFILE" || true
 mv "$TMPFILE" "$1"
 
 BRANCH="$(git symbolic-ref --short HEAD 2>/dev/null || true)"

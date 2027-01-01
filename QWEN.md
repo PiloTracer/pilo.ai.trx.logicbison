@@ -23,9 +23,8 @@ Invocations like `@trx-audit full`, `@trx-security-pci evaluate`, `@trx-director
 | Prefix | Source root |
 |--------|-------------|
 | `@trx-*` | **this repo** |
-| `@ai-director`, `@x-director`, engineering skills | `/mnt/work/Projects/pilo.ai.logicbison` |
-| `@biz-*` | `/mnt/work/Projects/pilo.ai.biz.logicbison` |
-| `@ui-*` / `@cto-*` / `@soc-*` / `@flutter-*` / `@mlt-*` | `/mnt/work/Projects/pilo.ai.<fw>.logicbison` |
+| `@ai-director`, `@x-director`, engineering skills | Agent OS registry entry in `.cursorrules` or `AGENT_OS_SOURCE` |
+| `@biz-*` / `@ui-*` / `@cto-*` / `@soc-*` / `@flutter-*` / `@mlt-*` | Resolve the matching prefix with `bash scripts/sister-discovery.sh resolve <fw>` from the TRX source root |
 
 ## State and artifacts (`.work.trx/`, always local)
 

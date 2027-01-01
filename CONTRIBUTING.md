@@ -35,8 +35,13 @@ Register the skill in:
 - `.cursorrules` § Skills table
 - `templates/cursorrules.template` § Skills table
 - `templates/cursorrules.trx.snippet.template` § Payment Systems skills
+- `scripts/trx-vendor-files.txt` for the skill and its supporting files
 - `PROCESS_ROUTER.md` routing table
 - `START_HERE.md` decision tree (if operator-facing)
+
+Vendored installs copy only the files in `scripts/trx-vendor-files.txt`. List each
+new runtime file on its own line, relative to the repository root. Keep local
+configuration, drafts and project memory out of the manifest.
 
 Verify with `bash scripts/framework-verify.sh`.
 

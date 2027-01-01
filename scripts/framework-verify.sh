@@ -37,7 +37,7 @@ for f in README.md START_HERE.md PROCESS_ROUTER.md CONVENTIONS.md COHABITATION.m
   LICENSE CHANGELOG.md .cursorrules QWEN.md \
   docs/sources/verified-sources.md docs/guides/NON_BLOCKING_ADVISORY_MODEL.md \
   templates/bootstrap.sh templates/cursorrules.template templates/cursorrules.trx.snippet.template \
-  scripts/trx-deploy-basic.sh scripts/trx-deploy-files.sh \
+  scripts/trx-deploy-basic.sh scripts/trx-deploy-files.sh scripts/trx-vendor-files.txt \
   scripts/trx-cursorrules-merge.sh scripts/trx-cursorrules-verify.sh \
   scripts/advisory-verify.sh scripts/sister-discovery.sh; do
   [[ -f "$AI_ROOT/$f" ]] && ok "$f" || die "missing $f"
@@ -283,7 +283,7 @@ AI_BIZ_SOURCE=/nonexistent/biz-os-fixture
 <!-- BIZ_DESIGN_OS_END -->
 FOREIGN
 cp "$MB_DIR/.cursorrules" "${MB_DIR}.before"
-bash "$AI_ROOT/scripts/trx-deploy-basic.sh" "$MB_DIR" >/dev/null 2>&1 || true
+bash "$AI_ROOT/scripts/trx-deploy-basic.sh" "$MB_DIR" >/dev/null
 
 if grep -qxF '<!-- TRX_DESIGN_OS_BEGIN -->' "$MB_DIR/.cursorrules" \
    && grep -qxF '<!-- TRX_DESIGN_OS_END -->' "$MB_DIR/.cursorrules"; then
@@ -308,10 +308,16 @@ sys.exit(0 if head.rstrip('\n') == old.rstrip('\n') and '<!-- BIZ_DESIGN_OS_END 
 PYEOF
 
 cp "$MB_DIR/.cursorrules" "${MB_DIR}.once"
-bash "$AI_ROOT/scripts/trx-deploy-basic.sh" "$MB_DIR" >/dev/null 2>&1 || true
+bash "$AI_ROOT/scripts/trx-deploy-basic.sh" "$MB_DIR" >/dev/null
 cmp -s "${MB_DIR}.once" "$MB_DIR/.cursorrules" \
   && ok "second deploy into merged target is byte-identical (idempotent)" \
   || die "second deploy mutated merged target"
+
+sed -i '/^AI_TRX_SOURCE=/i stale managed content' "$MB_DIR/.cursorrules"
+bash "$AI_ROOT/scripts/trx-deploy-basic.sh" "$MB_DIR" update >/dev/null
+cmp -s "${MB_DIR}.once" "$MB_DIR/.cursorrules" \
+  && ok "refresh restores current managed rules" \
+  || die "refresh did not restore current managed rules"
 
 bash "$AI_ROOT/scripts/trx-cursorrules-verify.sh" "$MB_DIR" >/dev/null 2>&1 \
   && ok "merged target verifies PASS" \
@@ -336,7 +342,7 @@ bash "$AI_ROOT/scripts/trx-cursorrules-verify.sh" --fix "$HEAL_DIR" >/dev/null 2
 grep -qxF '<!-- TRX_DESIGN_OS_BEGIN -->' "$HEAL_DIR/.cursorrules" \
   && ok "verify --fix wires unwired foreign target" \
   || die "verify --fix failed to wire unwired foreign target"
-rm -rf "$MB_DIR" "$BREAK_DIR" "$HEAL_DIR" "${MB_DIR}.before" "${MB_DIR}.once" "${BREAK_DIR}.before"
+rm -rf "$BREAK_DIR" "$HEAL_DIR" "${MB_DIR}.before" "${MB_DIR}.once" "${BREAK_DIR}.before"
 
 note "Thin-client & fat-client deploy smokes + pointer repair cycle"
 DB_SMOKE="$(mktemp -d)"
@@ -378,7 +384,66 @@ DF_SMOKE="$(mktemp -d)"
 bash "$AI_ROOT/scripts/trx-deploy-files.sh" "$DF_SMOKE" --status >/dev/null \
   && ok "trx-deploy-files status PASS" \
   || die "trx-deploy-files status FAIL"
-rm -rf "$DB_SMOKE" "$EQ_A" "$EQ_B" "$DF_SMOKE"
+
+note "Deployment contents and attribution"
+# Standalone CI has no sibling scanner. Check both managed layouts directly,
+# including HTML comments, even when a line also contains a prohibition.
+python3 - "$MB_DIR" "$DB_SMOKE" "$DF_SMOKE" <<'PYEOF' \
+  && ok "clean managed blocks, no hidden marks, exact vendor manifest" \
+  || die "deployment contents failed verification"
+from pathlib import Path
+import re, sys, unicodedata
+
+merged, thin, fat = map(Path, sys.argv[1:])
+vendor = fat / ".ai.trx"
+expected = set(Path("scripts/trx-vendor-files.txt").read_text().splitlines())
+actual = {str(p.relative_to(vendor)) for p in vendor.rglob("*") if p.is_file()}
+if expected != actual:
+    sys.exit(f"Unexpected or missing vendor paths: {sorted(expected ^ actual)}")
+for skill in Path("skills").glob("trx-*/skill.md"):
+    if str(skill) not in actual:
+        sys.exit(f"Missing skill in vendor manifest: {skill}")
+
+credit = re.compile(r"\b(?:written|created|generated|authored)\s+by\b|"
+                    r"\b(?:co-authored|signed-off|generated|assisted)-by\s*:", re.I)
+for root in (merged, thin, fat):
+    for path in root.rglob("*"):
+        if path.is_symlink():
+            sys.exit(f"Unexpected symlink: {path}")
+        if path.is_file():
+            data = path.read_text(encoding="utf-8")
+            for c in str(path.relative_to(root)) + data:
+                if c not in "\t\r\n" and (unicodedata.category(c) in ("Cc", "Cf")
+                        or c == "\u034f" or "\ufe00" <= c <= "\ufe0f" or "\U000e0100" <= c <= "\U000e01ef"):
+                    sys.exit(f"Hidden character U+{ord(c):04X} in {path}")
+    rules = (root / ".cursorrules").read_text(encoding="utf-8")
+    if root == thin:
+        # The global policy quotes the phrases it prohibits.
+        block = rules.split("<!-- AGENT_OS_AXIOMS_END -->", 1)[1]
+    else:
+        block = rules.split("<!-- TRX_DESIGN_OS_BEGIN -->", 1)[1].split("<!-- TRX_DESIGN_OS_END -->", 1)[0]
+    if credit.search(block):
+        sys.exit(f"Attribution in deployed rules: {root}")
+PYEOF
+
+scanner_root="${AGENT_OS_SOURCE:-${ao_dir:-}}"
+if [[ -n "$scanner_root" && -f "$scanner_root/scripts/attribution-scan.sh" ]]; then
+  find "$MB_DIR" "$DB_SMOKE" "$DF_SMOKE" -type f -exec sed 's/^/+/' {} + \
+    | bash "$scanner_root/scripts/attribution-scan.sh" --diff \
+    && ok "Agent OS attribution scan of thin, merged and vendored deployments" \
+    || die "Agent OS attribution scan failed"
+else
+  echo "    info: Agent OS attribution scanner unavailable, standalone checks only"
+fi
+
+msg="$MB_DIR/message"
+printf 'fix: sample\n\n%s%s: test\n  %s%s : test\n' Co-authored- by CO-AUTHORED- BY > "$msg"
+if sh hooks/commit-msg "$msg" 2>/dev/null; then die "commit-msg accepted attribution trailers"; fi
+sh hooks/prepare-commit-msg "$msg"
+cmp -s "$msg" <(printf 'fix: sample\n\n') \
+  && ok "commit hooks reject and strip attribution trailers" \
+  || die "prepare-commit-msg did not preserve just the clean message"
+rm -rf "$MB_DIR" "$DB_SMOKE" "$EQ_A" "$EQ_B" "$DF_SMOKE"
 
 note "Self-hosted source verifier & advisory hygiene check"
 bash "$AI_ROOT/scripts/trx-cursorrules-verify.sh" "$AI_ROOT" >/dev/null \
