@@ -7,7 +7,8 @@ description: >-
   abandonment). Applies strict four-layer separation, ranks concrete options
   with Grade A-D evidence, includes anti-advice (what NOT to do), and records
   recommendations with rollback-safe rollout plans. Zero blocking gates. Use
-  trx-advisory advise - <situation>, compare - <options>, triage, or status.
+  trx-advisory advise - <situation>, compare - <options>, provider - <question>
+  (building or running a gateway, PSP or PayFac), triage, or status.
 ---
 
 # trx-advisory — Situational Payment Systems Counsel
@@ -28,10 +29,18 @@ description: >-
 |-----------|------|
 | `@trx-advisory advise - <situation>` (or `@trx-advisory - <situation>`) | Full situational counsel: layer separation, ranked options, anti-advice, decisive recommendation |
 | `@trx-advisory compare - <option A vs option B>` | Structured comparison across Layers 1–4 + Ops (effort, risk, conversion, portability, cost drivers) |
+| `@trx-advisory provider - <question>` | Counsel for a company that is, or wants to be, a gateway, PSP, PayFac or marketplace: role choice, economics, acquirer terms, lifecycle, first platform |
 | `@trx-advisory triage` | Rapid prioritization of current open findings/pain points using `TRX-12` triage patterns |
 | `@trx-advisory status` | Read-only summary of loaded system context and open recommendations |
 
-**Default:** `advise`.
+**Default:** `advise`. Use `provider` when the operator's own company provides payment services to merchants.
+
+### `provider` mode
+
+1. Load `docs/guides/PAYMENT_PROVIDER_GUIDE.md`. Add the country's rows in `docs/sources/global-jurisdictions.md`, and `docs/sources/costa-rica-processors.md` for Costa Rica.
+2. State which role each party holds, who signs the merchant and who touches the money. Say so when a label such as "PSP" hides the real role.
+3. Separate figures read in a rulebook or law from illustrative arithmetic. Recompute margins with the operator's own ticket size, country and fee caps.
+4. Then follow the seven steps below. Name the questions that only an acquirer, regulator or QSA can answer.
 
 ---
 

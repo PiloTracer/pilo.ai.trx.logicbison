@@ -22,4 +22,4 @@
 
 | # | Task | Status | Notes |
 |---|------|--------|-------|
-| | | | |
+| 1 | Fraud and risk playbook | Proposed | Thinnest area; see `reports/20270101-caudix-masterclass-coverage.md` |

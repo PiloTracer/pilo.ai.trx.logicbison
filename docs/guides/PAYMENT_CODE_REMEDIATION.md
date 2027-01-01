@@ -50,6 +50,12 @@ How to turn a finding into a safe code change. `trx-*` skills use it to write pr
 | 30 | Terminal loses its connection mid-payment | Save a pending record first; on reconnect ask for the last transaction; reverse only what is confirmed unwanted | Cut the link after approval; expect one sale |
 | 31 | Payout account linked from a redirect without `state` (Stripe Connect and similar) | Store a random `state` in the session, compare it on return, and require a login | Open the return URL with someone else's code; expect refusal and an unchanged account |
 | 32 | Crypto amount or address of an expired order given to a new one | Keep it reserved well past expiry; send late payments to manual review | Pay an expired order late; expect the newer order to stay unpaid |
+| 33 | Unused hold never released after a smaller capture, a cancellation or an abandoned order | Send a reversal for the difference, unless the processor documents automatic release. Visa's limit is 24 hours | Authorise 500, capture 420; expect 80 released once |
+| 34 | One status column for a payment that can be partly captured, refunded and disputed | Store captures, refunds and disputes as separate rows with amounts; derive the displayed status | Partial capture, partial refund, then dispute; expect all three amounts intact |
+| 35 | Idempotency key is the order number, or is not scoped to the merchant | One key per attempt, unique on merchant, endpoint and key, with a request hash. Allow one successful attempt per order | Decline, then a second card; expect a new attempt. Two merchants, same key; expect two payments |
+| 36 | Capture sent after the authorisation expired | Store the expiry the processor returns; capture or alert before it | Move the clock past expiry; expect a new authorisation, not a blind capture |
+| 37 | Approval that arrives after a timeout is ignored | Record it, then reverse it or attach it to the order, never both | Late approval after a successful retry; expect one reversal |
+| 38 | Retries ignore the network's "will never approve" codes or the attempt limit | Keep the raw code; stop for good on that group; count attempts per card over 30 days | Code 14 or 46; expect no second request. Attempt 21 in 30 days; expect refusal |
 
 ## Safety rules for changes to live payment code
 

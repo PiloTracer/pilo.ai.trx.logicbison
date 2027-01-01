@@ -7,6 +7,9 @@ The format follows Keep a Changelog and Semantic Versioning.
 ## [Unreleased]
 
 ### Added
+- `docs/guides/PAYMENT_PROVIDER_GUIDE.md` and `@trx-advisory provider`: for a company that wants to be the gateway, PSP or PayFac. Covers roles, acquirers and issuers, BINs, interchange and margin with Costa Rica's fee caps, lifecycle time limits, a first platform for 100 merchants, and questions for an acquirer.
+- Defect patterns 33–38: unreleased holds, single-status payments, badly scoped idempotency keys, expired authorisations, late approvals and network retry limits.
+- Visa's decline-retry groups in `TRX-09`.
 - `docs/guides/PAYMENT_ANALYSIS_METHOD.md`: how to analyse any payment code, in any language and with any provider. Covers finding flows, project types, 16 money rules, proof before reporting, and a coverage statement. Used by discovery, audits and reconciliation.
 - 14 more defect patterns (19–32): client-set amounts, unconfirmed credits, payments matched to the wrong order, missing authorisation, negative amounts, overspending, dead-end states, unreturned funds, unsafe SDK retries, deadlocks, crypto, terminals and payout-account linking.
 - Orchestrated invocation contract (`skills/SKILL_DEPENDENCIES.md`): `@x-director` in Agent OS calls `@trx-director` with `[via x-director]` and gets a fixed `## trx result` block back. No deploy into the target is needed, and the request is never routed back.

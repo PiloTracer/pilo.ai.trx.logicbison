@@ -49,6 +49,8 @@
        │
        ├── "Messy architectural or vendor tradeoff ('should we add Adyen?')" ──► `@trx-advisory advise - <situation>`
        │
+       ├── "We want to be the gateway / PSP / PayFac" ──► `@trx-advisory provider - <question>`
+       │
        ├── "Check official standards, regulations, or source freshness" ──► `@trx-sources list` · `@trx-sources check-freshness`
        │
        ├── "Track adopted recommendations & measured impact" ──► `@trx-review monthly` · `@trx-review quarterly`

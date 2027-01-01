@@ -32,6 +32,7 @@ Free-text match — capture the operator's full request verbatim.
 | `@trx-director - do we need a payments licence?` | `@trx-compliance-geo licensing` (`[L2: Jurisdiction]`) |
 | `@trx-director - EU card conversion dropped after turning on 3DS` | `@trx-compliance-geo sca` (`[L2]`) + `@trx-network-3ds 3ds` (`[L3]`) + `@trx-auth-optimize evaluate` (`[OPS]`) |
 | `@trx-director - should we add Adyen alongside Stripe?` | `@trx-advisory compare - Stripe vs Adyen multi-PSP` |
+| `@trx-director - we want to become a gateway or PayFac` | `@trx-advisory provider - <question>`, then `@trx-compliance-geo licensing` (`[L2: Jurisdiction]`) if funds are held |
 | `@trx-director - implement the idempotency fix in our Node checkout service` | `@trx-fix fix - checkout idempotency` (`[OPS: Operations]`), citing the `R-NNN` spec when one exists |
 | `@trx-director - [via x-director] <request>` | Called by Agent OS: route as usual, then return the `## trx result` block (`skills/SKILL_DEPENDENCIES.md` § Orchestrated invocation contract) |
 | `@trx-director help` | Display the intent routing table below |
@@ -70,13 +71,14 @@ Match on intent, never conflating layers (`concepts/four-layer-separation/prompt
 | **Chargebacks, compelling evidence (CE 3.0), pre-dispute alerts, VAMP/ECP monitoring ratios** | `[OPS: Operations]` | `@trx-dispute-ops evaluate` · `evidence` · `ratios` |
 | **Prioritize findings into a phased improvement plan** | Planning | `@trx-roadmap build` · `quick-wins` · `reprioritize` |
 | **Architecture tradeoff / vendor choice / messy payment situation** | Advisory | `@trx-advisory advise - <situation>` · `compare` · `triage` |
+| **Being the provider: gateway vs. PSP vs. PayFac, acquirer terms, interchange and margin, first platform design** | Advisory | `@trx-advisory provider - <question>` |
 | **Official standards lookup / regulatory freshness check** | Sources | `@trx-sources list` · `find - <topic>` · `check-freshness` |
 | **Review adopted recommendations & measured outcomes** | Review | `@trx-review weekly` · `monthly` · `quarterly` · `status` |
 | **Session open/close/checkpoint** | Infrastructure | `@trx-session start` · `close` · `context` · `status` · `commit` |
 | **Optional scaffold or deploy `.ai.trx` to another repo** | Infrastructure | `@trx-bootstrap init` · `@trx-deploy-basic` · `@trx-deploy-files` |
 | **Explicit request to fix one payment defect in the code** | Remediation (opt-in) | `@trx-fix fix - <target>` · `plan - <target>`. Never route here from an audit or a question |
 | **New feature, new integration, DB migration, or multi-service change** | Sister: Agent OS | Hand off to `@ai-director` (or `@x-director`) with the `R-NNN` recommendation spec |
-| **Commercial pricing / business model / GTM** | Sister: Business OS | Hand off to `@biz-director` (or `@x-director`) |
+| **Commercial pricing / business model / GTM** (payment cost and margin structure stays here: `@trx-advisory provider`) | Sister: Business OS | Hand off to `@biz-director` (or `@x-director`) |
 
 ### Multi-layer request decomposition
 

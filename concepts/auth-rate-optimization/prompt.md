@@ -9,6 +9,7 @@ Every 1% improvement in payment authorization rate drops straight to top-line re
 1. **Decline Segmentation & Retry Hygiene (Soft vs. Hard):**
    - Inspect raw issuer response codes / processor decline codes (do not collapse all declines into one generic `payment_failed` event).
    - **Hard declines** (stolen/lost card, closed account, invalid account number, fraud suspected, pickup card, revoked authorization): MUST stop retrying immediately. Excessive retries on hard declines waste scheme retry fees and harm issuer trust scores.
+   - **Visa's own groups (`[L3: Network]`, rulebook of 24 Oct 2026, § 7.3.6.3):** codes 04, 07, 12, 14, 15, 41, 43, 46, 57, R0, R1 and R3 may never be retried on the same card. Every other decline allows at most 20 attempts in 30 days, suspected fraud (59) included: stopping earlier there is this framework's advice, not Visa's rule. Mastercard's limits are separate; ask the acquirer.
    - **Soft declines** (insufficient funds, issuer temporarily unavailable, try again, velocity/daily limit, authentication required):
      - For `authentication_required` → immediately step up to 3DS 2.2+ challenge (`[L2: Jurisdiction]` / `[L3: Network]`).
      - For `insufficient_funds` on subscriptions → smart scheduled dunning (e.g., payday / start-of-month windows, bounded retry count within Visa/Mastercard retry limits) + proactive card-update email.

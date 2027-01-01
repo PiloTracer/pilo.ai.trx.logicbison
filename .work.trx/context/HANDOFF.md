@@ -1,7 +1,7 @@
 # HANDOFF — Payment Systems OS Session Bookmark
 
 > **Date:** 2027-01-01
-> **Status:** Closed. Everything committed and pushed
+> **Status:** Closed. Caudix masterclass material covered; fraud and risk playbook is the next gap
 > **Needs:** none
 
 ## Current session
@@ -19,6 +19,8 @@
 | `docs/sources/costa-rica-processors.md`: BAC, Banco Nacional, PowerTranz, ONVO, Tilopay, SINPE | Done for BAC, ONVO, Tilopay and SINPE; Banco Nacional not read at source |
 | Agent OS integration: orchestrated invocation contract, shared `sister-discovery.sh`, renamed-folder support | Done, pushed in `f2e4535` |
 | `docs/guides/PAYMENT_ANALYSIS_METHOD.md` and fix patterns 19–32, tried on ten open-source payment projects | Done |
+| Caudix masterclass checked against the framework: `reports/20270101-caudix-masterclass-coverage.md` | Done |
+| `docs/guides/PAYMENT_PROVIDER_GUIDE.md`, `@trx-advisory provider`, fix patterns 33–38 | Done |
 
 ## Pending evaluations & follow-ups
 
@@ -28,6 +30,9 @@
 | 2 | Costa Rica: open the official text of Ley 10961 with its CONASSIF rules, and the Hacienda e-invoicing 4.4 annex | P1 |
 | 3 | Peru, Chile (Central Bank), Guatemala and Paraguay sites refuse automated fetches; open them in a browser | P2 |
 | 4 | Get the official PowerTranz guide, and BAC's written answer on direct-debit reversals | P1 |
+| 5 | Ask BCCR: does a separate gateway fee count towards the 1.95% cap, and must a gateway with three or fewer acquirers register? | P2 |
+| 6 | Get Mastercard's PayFac, retry and authorisation limits from an acquirer; its site refuses automated fetches | P2 |
+| 7 | Fraud-rule design is the thinnest area left | P2 |
 
 ## Key advisory observations (locked)
 
@@ -38,8 +43,11 @@
 | 3 | The operator has no affiliation yet. Advice must work without one and cover every method, direct debits included | L4 |
 | 4 | Main card banks in Costa Rica: BAC and Banco Nacional. Most banks support SINPE, wires and transfers | L4 |
 | 5 | The 2024 DTR norm and the 2025 regulation disagree on debiting third parties; confirm with the bank | L2 |
+| 6 | Amounts in the Caudix workbook are teaching examples. Use the workbook to test the framework's understanding and skills, not its figures | OPS |
 
 ## Next action
+
+Build the fraud and risk playbook (fraud controls, merchant monitoring, link to disputes), if the operator confirms.
 
 In this repository: add the Banco Nacional and PowerTranz documents to `docs/sources/costa-rica-processors.md` when they arrive.
 

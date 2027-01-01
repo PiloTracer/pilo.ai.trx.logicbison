@@ -104,7 +104,7 @@ All **19** skills live under [`skills/`](skills/README.md) (19 skills in total).
 | **trx-sources** | Curate, grade (`A`–`D`), and check freshness of official payment docs & regulations | `find - <topic>` · `list` · `add` · `check-freshness` · `status` |
 | **trx-discover** | Read-only scan of payment code, configs, rails, webhooks, auth flows, and jurisdictions | `scan` · `profile` · `flows` · `status` |
 | **trx-audit** | Holistic multi-layer evaluation across all 4 rule layers + payment operations | `full` · `quick` · `layer - <id>` · `status` |
-| **trx-advisory** | Situational payment counsel: layer separation, ranked options, anti-advice, tradeoffs | `advise - <situation>` · `triage` · `compare` · `status` |
+| **trx-advisory** | Situational payment counsel: layer separation, ranked options, anti-advice, tradeoffs | `advise - <situation>` · `provider - <question>` · `triage` · `compare` · `status` |
 | **trx-security-pci** | Layer 1 evaluation: PCI DSS v4.0.1, SAQ scoping, tokenization, script integrity, CHD hygiene | `evaluate` · `saq-check` · `script-audit` · `status` |
 | **trx-compliance-geo** | Layer 2 evaluation: OFAC sanctions, FATF lists, EBA PSD2/SCA, Nacha ACH, Durbin routing | `evaluate` · `sanctions` · `sca` · `ach` · `status` |
 | **trx-network-3ds** | Layer 3 evaluation: EMV 3DS 2.2+, Visa/MC/Amex programs, liability shift, MCCs, surcharging | `evaluate` · `3ds` · `mcc` · `disputes` · `status` |

@@ -70,6 +70,8 @@ Authority: Specific payment service providers (PSPs), acquirers, and digital wal
 
 **Visa VAMP thresholds:** Visa publishes them in its [VAMP fact sheet](https://corporate.visa.com/content/dam/VCOM/corporate/visa-perspectives/security-and-trust/documents/visa-acquirer-monitoring-program-fact-sheet-2025.pdf) (`[L3: Network]`, read 2027-01-01). Excessive Merchant: 150 bps in AP, Canada, EU and US since 1 Apr 2026 and in LAC, with at least 1,500 monthly fraud and disputes; 220 bps in CEMEA, with at least 150 and USD 75,000. Brazil, Chile and India were to be announced separately. The sheet is from 2025, so confirm with the acquirer.
 
+**Being the provider (gateway, PSP, PayFac):** Visa's PayFac, authorisation-life, reversal and retry rules were read in the [public rulebook of 24 Oct 2026](https://usa.visa.com/dam/VCOM/download/about-visa/visa-rules-public.pdf) (`[L3: Network]`, read 2027-01-01) and are summarised with section numbers in [`PAYMENT_PROVIDER_GUIDE.md`](../guides/PAYMENT_PROVIDER_GUIDE.md). Recheck by July 2027. Mastercard's rulebook refused automated download: its PayFac, retry and authorisation limits are unverified here.
+
 ---
 
 ## Unverified — Do Not Cite Exact Numbers Until Checked Live

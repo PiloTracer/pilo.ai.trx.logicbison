@@ -36,6 +36,7 @@
 | Chargeback workflows, compelling evidence (CE 3.0), pre-dispute alerts | **Operations** | `@trx-dispute-ops evaluate` · `evidence` · `ratios` |
 | Prioritize findings into a phased, rollback-safe improvement backlog | **Planning** | `@trx-roadmap build` · `quick-wins` · `reprioritize` |
 | Situational tradeoffs ("should we add a second PSP?", "how to cut PCI scope?") | **Advisory** | `@trx-advisory advise - <situation>` · `compare` · `triage` |
+| Become or run a gateway, PSP or PayFac: roles, acquirer terms, interchange and margin, platform design | **Advisory** | `@trx-advisory provider - <question>` |
 | Look up or audit freshness of official standards & regulatory docs | **Sources** | `@trx-sources list` · `find - <topic>` · `check-freshness` |
 | Track adopted improvements, measured outcomes, and advisory calibration | **Review** | `@trx-review weekly` · `monthly` · `quarterly` · `status` |
 | Fix one payment defect in the code, on explicit request | **Remediation (opt-in)** | `@trx-fix fix - <target>` · `plan - <target>` |

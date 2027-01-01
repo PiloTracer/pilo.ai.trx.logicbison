@@ -31,6 +31,7 @@ docs/guides/NON_BLOCKING_ADVISORY_MODEL.md
 docs/guides/PAYMENT_ANALYSIS_METHOD.md
 docs/guides/PAYMENT_CODE_REMEDIATION.md
 docs/guides/PAYMENT_METHOD_SELECTION.md
+docs/guides/PAYMENT_PROVIDER_GUIDE.md
 docs/sources/costa-rica-processors.md
 docs/sources/global-jurisdictions.md
 docs/sources/verified-sources.md
