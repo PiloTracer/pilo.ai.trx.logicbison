@@ -27,6 +27,7 @@ concepts/sca-exemption-optimization/prompt.md
 concepts/scheme-rules-disputes/prompt.md
 context/README.md
 docs/adoption/FROM_AGENT_OS.md
+docs/guides/FRAUD_RISK_PLAYBOOK.md
 docs/guides/NON_BLOCKING_ADVISORY_MODEL.md
 docs/guides/PAYMENT_ANALYSIS_METHOD.md
 docs/guides/PAYMENT_CODE_REMEDIATION.md

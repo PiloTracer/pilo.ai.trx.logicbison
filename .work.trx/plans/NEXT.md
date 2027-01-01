@@ -22,4 +22,5 @@
 
 | # | Task | Status | Notes |
 |---|------|--------|-------|
-| 1 | Fraud and risk playbook | Proposed | Thinnest area; see `reports/20270101-caudix-masterclass-coverage.md` |
+| 1 | Fraud and risk playbook | Done | `docs/guides/FRAUD_RISK_PLAYBOOK.md` |
+| 2 | Recheck Mastercard GMAP before 1 Apr 2027 | Deferred | Current figures are grade C |

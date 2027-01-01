@@ -70,6 +70,8 @@ Authority: Specific payment service providers (PSPs), acquirers, and digital wal
 
 **Visa VAMP thresholds:** Visa publishes them in its [VAMP fact sheet](https://corporate.visa.com/content/dam/VCOM/corporate/visa-perspectives/security-and-trust/documents/visa-acquirer-monitoring-program-fact-sheet-2025.pdf) (`[L3: Network]`, read 2027-01-01). Excessive Merchant: 150 bps in AP, Canada, EU and US since 1 Apr 2026 and in LAC, with at least 1,500 monthly fraud and disputes; 220 bps in CEMEA, with at least 150 and USD 75,000. Brazil, Chile and India were to be announced separately. The sheet is from 2025, so confirm with the acquirer.
 
+**Fraud controls and monitoring programmes:** [`FRAUD_RISK_PLAYBOOK.md`](../guides/FRAUD_RISK_PLAYBOOK.md) cites each rule. Read 2027-01-01: Visa's 24 Oct 2026 rulebook, §§ 10.4 and 11.8.5 (25-a-day limit, fraud-dispute protection, Compelling Evidence 3.0 as changed on 24 Oct 2026), and Stripe's [programme page](https://docs.stripe.com/disputes/monitoring-programs) for Mastercard ECM, HECM and EFM. Mastercard's Global Merchant Audit Program, reported to replace them on **1 Apr 2027**, was seen only through a payment company and vendors (grade C): get it from the acquirer. Recheck by April 2027.
+
 **Being the provider (gateway, PSP, PayFac):** Visa's PayFac, authorisation-life, reversal and retry rules were read in the [public rulebook of 24 Oct 2026](https://usa.visa.com/dam/VCOM/download/about-visa/visa-rules-public.pdf) (`[L3: Network]`, read 2027-01-01) and are summarised with section numbers in [`PAYMENT_PROVIDER_GUIDE.md`](../guides/PAYMENT_PROVIDER_GUIDE.md). Recheck by July 2027. Mastercard's rulebook refused automated download: its PayFac, retry and authorisation limits are unverified here.
 
 ---

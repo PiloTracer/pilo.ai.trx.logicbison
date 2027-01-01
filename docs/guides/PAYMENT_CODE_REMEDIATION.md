@@ -56,6 +56,14 @@ How to turn a finding into a safe code change. `trx-*` skills use it to write pr
 | 36 | Capture sent after the authorisation expired | Store the expiry the processor returns; capture or alert before it | Move the clock past expiry; expect a new authorisation, not a blind capture |
 | 37 | Approval that arrives after a timeout is ignored | Record it, then reverse it or attach it to the order, never both | Late approval after a successful retry; expect one reversal |
 | 38 | Retries ignore the network's "will never approve" codes or the attempt limit | Keep the raw code; stop for good on that group; count attempts per card over 30 days | Code 14 or 46; expect no second request. Attempt 21 in 30 days; expect refusal |
+| 39 | Velocity limit counts only successes, or reads the counter and then writes it | Count every attempt, failures included, with one atomic increment-and-check per window | 50 parallel declined attempts with a limit of 5; expect 5 to reach the processor |
+| 40 | Fraud check times out and the payment continues silently | Short timeout and an explicit default per flow (accept, challenge or hold). Log it and alert on the rate | Stop the risk service; expect the documented default and an alert |
+| 41 | Save-card or zero-amount route has no limits, or returns the exact decline reason | Same limits and bot check as a payment; one generic message to the client, the real code in the log | Script 20 cards against the save-card route; expect refusal and identical messages |
+| 42 | Rule passes silently when an input is missing | Handle missing values explicitly for each rule | Payment with no email or device; expect the documented action |
+| 43 | Client IP read from a header the client can set | Trust the forwarded address only from your own proxies | Forge `X-Forwarded-For` on each request; expect the limit to hold |
+| 44 | Payment under review has no deadline, so it ships or its authorisation expires | Store a deadline before expiry and delivery; when it passes, cancel and reverse the hold | Leave a case untouched; expect one reversal and no shipment |
+| 45 | Refund accepted without a sale, or to another card | Require the original payment and send only to its instrument; cap by the remaining amount and by employee limit | Refund with no sale, and to a new card; expect refusal |
+| 46 | Dispute evidence hashed, missing, or only the proxy's IP saved | Save the customer's public IP, login, address, device and item description at payment time, encrypted and with a deletion date | Build an evidence file for a 300-day-old order; expect every field readable |
 
 ## Safety rules for changes to live payment code
 

@@ -32,6 +32,7 @@ Free-text match — capture the operator's full request verbatim.
 | `@trx-director - do we need a payments licence?` | `@trx-compliance-geo licensing` (`[L2: Jurisdiction]`) |
 | `@trx-director - EU card conversion dropped after turning on 3DS` | `@trx-compliance-geo sca` (`[L2]`) + `@trx-network-3ds 3ds` (`[L3]`) + `@trx-auth-optimize evaluate` (`[OPS]`) |
 | `@trx-director - should we add Adyen alongside Stripe?` | `@trx-advisory compare - Stripe vs Adyen multi-PSP` |
+| `@trx-director - someone is testing stolen cards on our checkout` | `@trx-dispute-ops fraud - card testing now` (`[OPS: Operations]`), then `@trx-security-pci evaluate` (`[L1: Security]`) if a secret key may have leaked |
 | `@trx-director - we want to become a gateway or PayFac` | `@trx-advisory provider - <question>`, then `@trx-compliance-geo licensing` (`[L2: Jurisdiction]`) if funds are held |
 | `@trx-director - implement the idempotency fix in our Node checkout service` | `@trx-fix fix - checkout idempotency` (`[OPS: Operations]`), citing the `R-NNN` spec when one exists |
 | `@trx-director - [via x-director] <request>` | Called by Agent OS: route as usual, then return the `## trx result` block (`skills/SKILL_DEPENDENCIES.md` § Orchestrated invocation contract) |
@@ -68,6 +69,7 @@ Match on intent, never conflating layers (`concepts/four-layer-separation/prompt
 | **"Which payment method or provider should we use?", direct debits, bank transfers, SINPE, no affiliation yet** | `[L4: Processor]` | `@trx-processor-rails choose - <need>` |
 | **Authorization rate lift, soft vs. hard declines, smart retries, network tokens, Account Updater, local acquiring** | `[OPS: Operations]` | `@trx-auth-optimize evaluate` · `declines` · `retries` |
 | **Duplicate charges/payouts, idempotency, webhook signatures/replays, ledger & 3-way reconciliation** | `[OPS: Operations]` | `@trx-reconcile-ops evaluate` · `idempotency` · `webhooks` · `ledger` |
+| **Stopping fraud: card testing, velocity rules, risk scores, account takeover, refund or promotion abuse, risky merchants** | `[OPS: Operations]` | `@trx-dispute-ops fraud` |
 | **Chargebacks, compelling evidence (CE 3.0), pre-dispute alerts, VAMP/ECP monitoring ratios** | `[OPS: Operations]` | `@trx-dispute-ops evaluate` · `evidence` · `ratios` |
 | **Prioritize findings into a phased improvement plan** | Planning | `@trx-roadmap build` · `quick-wins` · `reprioritize` |
 | **Architecture tradeoff / vendor choice / messy payment situation** | Advisory | `@trx-advisory advise - <situation>` · `compare` · `triage` |

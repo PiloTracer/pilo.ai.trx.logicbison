@@ -7,6 +7,8 @@ The format follows Keep a Changelog and Semantic Versioning.
 ## [Unreleased]
 
 ### Added
+- `docs/guides/FRAUD_RISK_PLAYBOOK.md` and `@trx-dispute-ops fraud`: fraud types and the controls that fit them, the break-even for blocking, a first rule set, card-testing response, rule testing, network ratios, dispute evidence, and merchant monitoring for gateways and PayFacs. Includes Visa's October 2026 Compelling Evidence change and the Mastercard programme reported for April 2027.
+- Defect patterns 39–46: miscounted velocity limits, silent risk-service failure, unprotected card saving, missing rule inputs, forged IP addresses, reviews without a deadline, unlinked refunds and unusable dispute evidence.
 - `docs/guides/PAYMENT_PROVIDER_GUIDE.md` and `@trx-advisory provider`: for a company that wants to be the gateway, PSP or PayFac. Covers roles, acquirers and issuers, BINs, interchange and margin with Costa Rica's fee caps, lifecycle time limits, a first platform for 100 merchants, and questions for an acquirer.
 - Defect patterns 33–38: unreleased holds, single-status payments, badly scoped idempotency keys, expired authorisations, late approvals and network retry limits.
 - Visa's decline-retry groups in `TRX-09`.

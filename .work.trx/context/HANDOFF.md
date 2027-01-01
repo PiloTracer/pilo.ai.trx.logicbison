@@ -1,7 +1,7 @@
 # HANDOFF — Payment Systems OS Session Bookmark
 
 > **Date:** 2027-01-01
-> **Status:** Closed. Caudix masterclass material covered; fraud and risk playbook is the next gap
+> **Status:** Closed. Fraud and risk playbook built; two questions deferred (`plans/UNKNOWNS.md`)
 > **Needs:** none
 
 ## Current session
@@ -21,6 +21,7 @@
 | `docs/guides/PAYMENT_ANALYSIS_METHOD.md` and fix patterns 19–32, tried on ten open-source payment projects | Done |
 | Caudix masterclass checked against the framework: `reports/20270101-caudix-masterclass-coverage.md` | Done |
 | `docs/guides/PAYMENT_PROVIDER_GUIDE.md`, `@trx-advisory provider`, fix patterns 33–38 | Done |
+| `docs/guides/FRAUD_RISK_PLAYBOOK.md`, `@trx-dispute-ops fraud`, fix patterns 39–46 | Done; not yet tried on a real project |
 
 ## Pending evaluations & follow-ups
 
@@ -32,7 +33,8 @@
 | 4 | Get the official PowerTranz guide, and BAC's written answer on direct-debit reversals | P1 |
 | 5 | Ask BCCR: does a separate gateway fee count towards the 1.95% cap, and must a gateway with three or fewer acquirers register? | P2 |
 | 6 | Get Mastercard's PayFac, retry and authorisation limits from an acquirer; its site refuses automated fetches | P2 |
-| 7 | Fraud-rule design is the thinnest area left | P2 |
+| 7 | Get Mastercard's GMAP terms (reported for 1 Apr 2027) from an acquirer; only grade C sources so far. Deferred by operator 2027-01-01 (`UNKNOWNS.md` 1) | P1 |
+| 8 | Ask counsel or BCCR how RSTP Art. 36 (no refusal by amount, product or device type) applies to fraud rules. Deferred by operator 2027-01-01 (`UNKNOWNS.md` 2) | P2 |
 
 ## Key advisory observations (locked)
 
@@ -47,7 +49,7 @@
 
 ## Next action
 
-Build the fraud and risk playbook (fraud controls, merchant monitoring, link to disputes), if the operator confirms.
+Review the fraud playbook, then try `@trx-dispute-ops fraud` in a client project.
 
 In this repository: add the Banco Nacional and PowerTranz documents to `docs/sources/costa-rica-processors.md` when they arrive.
 

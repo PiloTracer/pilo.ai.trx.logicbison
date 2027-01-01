@@ -220,7 +220,7 @@ Every external call also needs an **`unknown`** outcome, meaning "sent, no answe
 
 ### Merchant onboarding
 
-Check identity, beneficial owners and sanctions; the real website and product; the MCC; price and delivery time; expected volume and average ticket; processing history; and the bank account's owner. Then set limits, payout delay and a review date. Recheck when volume, ticket size or product changes. If merchants contract directly with the acquirer, it makes the final decision, but your own screening protects the relationship.
+Check identity, beneficial owners and sanctions; the real website and product; the MCC; price and delivery time; expected volume and average ticket; processing history; and the bank account's owner. Then set limits, payout delay and a review date. Recheck when volume, ticket size or product changes. If merchants contract directly with the acquirer, it makes the final decision, but your own screening protects the relationship. Monitoring after onboarding: `FRAUD_RISK_PLAYBOOK.md` § 8.
 
 ## 6. Costa Rica and cross-border partners
 

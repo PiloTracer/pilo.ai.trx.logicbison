@@ -33,6 +33,7 @@
 | Processor restricted/prohibited business category alignment | **Layer 4: Processor Rails** | `@trx-processor-rails restricted-check` |
 | Authorization rates, soft vs hard decline handling, smart retries, network tokens | **Operations** | `@trx-auth-optimize evaluate` · `declines` · `retries` |
 | Idempotency keys, webhook signatures/replays, 3-way ledger reconciliation | **Operations** | `@trx-reconcile-ops evaluate` · `idempotency` · `webhooks` · `ledger` |
+| Fraud controls: card testing, velocity rules, account takeover, refund abuse, rule testing, merchant monitoring | **Operations** | `@trx-dispute-ops fraud` |
 | Chargeback workflows, compelling evidence (CE 3.0), pre-dispute alerts | **Operations** | `@trx-dispute-ops evaluate` · `evidence` · `ratios` |
 | Prioritize findings into a phased, rollback-safe improvement backlog | **Planning** | `@trx-roadmap build` · `quick-wins` · `reprioritize` |
 | Situational tradeoffs ("should we add a second PSP?", "how to cut PCI scope?") | **Advisory** | `@trx-advisory advise - <situation>` · `compare` · `triage` |

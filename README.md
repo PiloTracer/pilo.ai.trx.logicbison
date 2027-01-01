@@ -111,7 +111,7 @@ All **19** skills live under [`skills/`](skills/README.md) (19 skills in total).
 | **trx-processor-rails** | Layer 4 evaluation: Stripe/Adyen/PayPal, restricted businesses, e-wallets, outbound payouts, payment-method choice | `evaluate` · `choose` · `wallets` · `payouts` · `restricted-check` · `status` |
 | **trx-auth-optimize** | Evaluate authorization rates, soft/hard decline retries, network tokens, local acquiring | `evaluate` · `declines` · `retries` · `status` |
 | **trx-reconcile-ops** | Evaluate idempotency, webhook safety, payout state machines, and 3-way ledger reconciliation | `evaluate` · `idempotency` · `webhooks` · `ledger` · `status` |
-| **trx-dispute-ops** | Evaluate chargeback defense, compelling evidence, dispute ratios, and VAMP/ECP exposure | `evaluate` · `evidence` · `ratios` · `status` |
+| **trx-dispute-ops** | Design and evaluate fraud controls and merchant monitoring; evaluate chargeback defense, compelling evidence, dispute ratios, and VAMP/ECP exposure | `evaluate` · `fraud` · `evidence` · `ratios` · `status` |
 | **trx-roadmap** | Convert findings into a safe, phased improvement plan with handoff specs for engineering | `build` · `quick-wins` · `reprioritize` · `status` |
 | **trx-fix** | Opt-in code fixes: edits payment code only when a developer explicitly asks, with a test and a way to undo it | `fix - <target>` · `plan - <target>` · `status` |
 | **trx-review** | Periodic review of recommendation adoption, measured operational outcomes, and source freshness | `weekly` · `monthly` · `quarterly` · `status` |

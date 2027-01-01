@@ -38,7 +38,7 @@ Portable, tool-agnostic payment system evaluation and improvement workflows. Eac
 | trx-processor-rails | `trx-processor-rails/` | Layer 4: Processor | Stripe / Connect / Restricted Businesses, Adyen, PayPal Checkout & Payouts, e-wallet compatibility, outbound payouts |
 | trx-auth-optimize | `trx-auth-optimize/` | Operations | Authorization rate diagnostics, soft vs. hard decline retry hygiene, network tokens, Account Updater, local acquiring |
 | trx-reconcile-ops | `trx-reconcile-ops/` | Operations | Idempotency keys, webhook signature/ordering/replay safety, payout state machines, 3-way ledger reconciliation |
-| trx-dispute-ops | `trx-dispute-ops/` | Operations | Chargeback lifecycle, compelling evidence (CE 3.0), pre-dispute alerts, VAMP/ECP monitoring ratios |
+| trx-dispute-ops | `trx-dispute-ops/` | Operations | Fraud controls and merchant monitoring, chargeback lifecycle, compelling evidence (CE 3.0), pre-dispute alerts, VAMP/ECP monitoring ratios |
 | trx-roadmap | `trx-roadmap/` | Planning | Convert findings into Quick Wins → Structural Hardening → Strategic Upgrades with handoff specs for `@ai-director` |
 | trx-fix | `trx-fix/` | Remediation (opt-in) | Edit payment code only on a developer's explicit request: one bounded change, tested, with a way to undo it |
 | trx-review | `trx-review/` | Lifecycle | Track recommendation adoption, measured operational lift, source freshness, and advisory calibration |
@@ -62,6 +62,7 @@ Portable, tool-agnostic payment system evaluation and improvement workflows. Eac
 | `wallets` / `payouts` / `restricted-check` | Focused e-wallet, outbound payout, or restricted-business evaluations (`trx-processor-rails`) |
 | `declines` / `retries` | Focused decline taxonomy and smart retry audits (`trx-auth-optimize`) |
 | `idempotency` / `webhooks` / `ledger` | Focused money-movement safety and 3-way reconciliation audits (`trx-reconcile-ops`) |
+| `fraud` | Design or evaluate fraud controls, rule testing and merchant monitoring (`trx-dispute-ops`) |
 | `evidence` / `ratios` | Focused compelling evidence and VAMP/ECP monitoring ratio audits (`trx-dispute-ops`) |
 | `build` / `quick-wins` / `reprioritize` | Build or refine phased improvement roadmaps (`trx-roadmap`) |
 | `fix` / `plan` | Apply one explicitly requested payment code fix, or write its spec without editing (`trx-fix`) |

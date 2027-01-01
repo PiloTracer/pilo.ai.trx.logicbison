@@ -14,7 +14,7 @@ description: >-
 
 **Purpose:** turn a finding, recommendation or developer request into a small, tested change in the project's own code. This is the only `trx-*` skill that may edit application code.
 
-**Playbook:** `docs/guides/PAYMENT_CODE_REMEDIATION.md` (fix-spec format, 38 defect patterns, safety rules)
+**Playbook:** `docs/guides/PAYMENT_CODE_REMEDIATION.md` (fix-spec format, 46 defect patterns, safety rules)
 
 **Contracts (binding):**
 - **Non-blocking advisory contract** (`skills/SKILL_DEPENDENCIES.md`), including its opt-in edit exception. A missing `.work.trx/`, finding ID, test suite or system profile never stops a fix; state the gap and continue.

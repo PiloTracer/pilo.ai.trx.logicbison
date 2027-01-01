@@ -43,6 +43,8 @@
        │
        ├── "Idempotency / webhooks / duplicate charges / 3-way reconciliation" ──► `@trx-reconcile-ops evaluate`
        │
+       ├── "Fraud / card testing / velocity rules / risky merchants" ──► `@trx-dispute-ops fraud`
+       │
        ├── "Chargebacks / disputes / compelling evidence / VAMP & ECP ratios" ──► `@trx-dispute-ops evaluate`
        │
        ├── "Prioritize findings into a safe improvement roadmap" ──► `@trx-roadmap build`
