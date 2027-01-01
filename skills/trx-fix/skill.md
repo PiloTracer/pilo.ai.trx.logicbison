@@ -14,7 +14,7 @@ description: >-
 
 **Purpose:** turn a finding, recommendation or developer request into a small, tested change in the project's own code. This is the only `trx-*` skill that may edit application code.
 
-**Playbook:** `docs/guides/PAYMENT_CODE_REMEDIATION.md` (fix-spec format, 18 defect patterns, safety rules)
+**Playbook:** `docs/guides/PAYMENT_CODE_REMEDIATION.md` (fix-spec format, 32 defect patterns, safety rules)
 
 **Contracts (binding):**
 - **Non-blocking advisory contract** (`skills/SKILL_DEPENDENCIES.md`), including its opt-in edit exception. A missing `.work.trx/`, finding ID, test suite or system profile never stops a fix; state the gap and continue.
@@ -50,11 +50,11 @@ If the developer chooses an approach you advise against, say why once, with the 
 ## Steps
 
 1. **Locate.** Read the code path end to end: entry point, processor call, persistence, webhook, reconciliation. Check `git status` first and preserve uncommitted work.
-2. **Confirm the defect.** Name the concrete input or timing and the wrong money outcome. If the code is already correct, say so and change nothing.
+2. **Confirm the defect.** Name the concrete input or timing and the wrong money outcome. Look for a guard elsewhere before believing it (`docs/guides/PAYMENT_ANALYSIS_METHOD.md` § 5). If the code is already correct, say so and change nothing.
 3. **Tag the layer** and cite the source. For a country rule, use `docs/sources/global-jurisdictions.md`: only `Read` rows count as Grade A. Separate rules in force from rules with a future date, and store the date as data rather than hardcoding today's state.
-4. **Write the failing test first** in the project's own framework. If there is none, give a minimal reproduction and say that the fix has no automated test.
+4. **Write the failing test first** in the project's own framework. If there is none, add a small standalone one with the language's built-in test tool, outside the production build. If the code cannot run here, give the reproduction steps and say that the fix is untested.
 5. **Make the smallest correct change** in the project's language and style. No unrelated refactors or reformatting. Behaviour that affects live money goes behind the project's existing flag mechanism when it has one.
-6. **Verify.** Run the new test, the related tests, and the project's lint or type checks. Use sandbox credentials and published test cards only. Report failures with their output.
+6. **Verify.** Undo the change or use the original file to see the new test fail, then see it pass. Mocks that replace the faulty function prove nothing: exercise the real one. Run the related tests, and the project's lint or type checks. Use sandbox credentials and published test cards only. Report failures with their output.
 7. **Describe rollout and undo:** flag or canary, what to watch, how to revert, and whether existing records are already wrong. Propose a repair query; do not run it.
 8. **Record** when `.work.trx/` exists: update the finding to `fix applied, not deployed`, and the matching `R-NNN` row. Mark it resolved only after the operator confirms it in production.
 

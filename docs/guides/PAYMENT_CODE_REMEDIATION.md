@@ -36,6 +36,20 @@ How to turn a finding into a safe code change. `trx-*` skills use it to write pr
 | 16 | Payout destination changed without step-up | Re-authenticate, notify the old contact, hold the first payout | Change then immediate payout |
 | 17 | Ledger rows updated in place | Append balanced entries; correct with a reversal | Debits equal credits after every scenario |
 | 18 | Free-text address in cross-border bank payments | Capture town and country as separate fields from the start | Message with a missing town is caught before sending |
+| 19 | Price, fee, rate or currency taken from the request | Look it up or compute it on the server; treat the client's figure as display only | Send a fee of 0 or a lower price; expect the server's figure |
+| 20 | Balance credited, or order marked paid, without confirmation | Credit only from a verified webhook or server-side lookup, once per provider reference | Call the top-up endpoint with an invented reference; expect no credit |
+| 21 | Approved payment not matched to the order | Use the token saved with the order, not the one posted back. Compare amount, currency, order reference and merchant before marking paid; on mismatch, hold for review | Complete a large order with a small order's token; expect refusal |
+| 22 | Money or admin route without login, role or ownership check | Require authentication and role; take the account from the session | Anonymous call gets 401; another user's record gets 403 or 404 |
+| 23 | Zero, negative, `NaN` or too-precise amounts accepted | Validate at the edge and add a database check constraint | Withdraw -100; expect refusal and an unchanged balance |
+| 24 | Balance read, checked, then written | One conditional update (`... SET balance = balance - x WHERE balance >= x`) or a row lock, in the same transaction as the record | Two withdrawals of the full balance at once; expect one success |
+| 25 | State machine has a dead end | List every provider event against every state. Add the missing transitions, and an alert for events that cannot be applied | Send "reversed" after "paid"; expect funds restored once |
+| 26 | Rejected, failed or expired payout does not return the funds | Release the hold in the same transaction as the status change, guarded against a second release | Reject twice; expect one release |
+| 27 | Client or SDK retries every failed call, charges included | Retry only reads, or calls with an idempotency key the provider honours. Otherwise look up first | Time out on a sale; expect no second charge request |
+| 28 | Two accounts locked in request order | Always lock in a fixed order, such as by ID | Opposite transfers at once; expect both to finish |
+| 29 | Crypto payment accepted on a transaction hash alone | Check chain, token contract, recipient, amount and confirmations; allow each hash once | Same hash twice, wrong token, too few confirmations |
+| 30 | Terminal loses its connection mid-payment | Save a pending record first; on reconnect ask for the last transaction; reverse only what is confirmed unwanted | Cut the link after approval; expect one sale |
+| 31 | Payout account linked from a redirect without `state` (Stripe Connect and similar) | Store a random `state` in the session, compare it on return, and require a login | Open the return URL with someone else's code; expect refusal and an unchanged account |
+| 32 | Crypto amount or address of an expired order given to a new one | Keep it reserved well past expiry; send late payments to manual review | Pay an expired order late; expect the newer order to stay unpaid |
 
 ## Safety rules for changes to live payment code
 

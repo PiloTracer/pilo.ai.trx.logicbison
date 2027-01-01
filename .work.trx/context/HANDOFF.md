@@ -1,7 +1,7 @@
 # HANDOFF — Payment Systems OS Session Bookmark
 
 > **Date:** 2027-01-01
-> **Status:** Open. Agent OS integration changes are uncommitted
+> **Status:** Closed. Everything committed and pushed
 > **Needs:** none
 
 ## Current session
@@ -17,7 +17,8 @@
 | Card masking set to last 4 digits only (operator decision) | Done |
 | `docs/guides/PAYMENT_METHOD_SELECTION.md` and the `choose` mode | Done |
 | `docs/sources/costa-rica-processors.md`: BAC, Banco Nacional, PowerTranz, ONVO, Tilopay, SINPE | Done for BAC, ONVO, Tilopay and SINPE; Banco Nacional not read at source |
-| Agent OS integration: orchestrated invocation contract, shared `sister-discovery.sh`, renamed-folder support | Done, uncommitted |
+| Agent OS integration: orchestrated invocation contract, shared `sister-discovery.sh`, renamed-folder support | Done, pushed in `f2e4535` |
+| `docs/guides/PAYMENT_ANALYSIS_METHOD.md` and fix patterns 19–32, tried on ten open-source payment projects | Done |
 
 ## Pending evaluations & follow-ups
 

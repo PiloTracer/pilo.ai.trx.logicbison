@@ -39,6 +39,8 @@ description: >-
 
 ## Evaluation Steps
 
+Test the 16 money rules in `docs/guides/PAYMENT_ANALYSIS_METHOD.md` § 4 on every flow in scope, money in and money out. The steps below go deeper on some of them.
+
 1. **Idempotency & Double-Payment Defense:**
    - Inspect every mutating payment API call (charge, capture, refund, transfer, outbound payout) for deterministic idempotency keys (`Idempotency-Key`, `PayPal-Request-Id`, `sender_batch_id`) persisted **before** the network request (never generated fresh inside a retry loop).
    - Flag missing durable idempotency + locking on **outbound payouts** as **`P0` Critical Advisory Risk** (duplicate outbound cash movement is often unrecoverable).

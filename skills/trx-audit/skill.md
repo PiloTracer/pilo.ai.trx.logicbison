@@ -46,6 +46,8 @@ description: >-
    - Layer 4 → `standards/20261231-LAYER4-PROCESSOR-RAILS-STANDARD.md`
    - Operations → `standards/20261231-OPERATIONAL-EXCELLENCE-STANDARD.md`
    - Citations → `docs/sources/verified-sources.md` (Grade A primary URLs)
+   - Method → `docs/guides/PAYMENT_ANALYSIS_METHOD.md` (always, in `quick` mode too)
+   - **Run the method first:** list the money flows, name the project type, and test the 16 money rules on each flow. Then apply the layer sections below. Most money loss comes from rules 1–14, which no provider checklist covers.
 3. **Evaluate each layer in its own dedicated section** (never collapse rules):
    - **Section 1 — `[L1: Security]`:** SAQ tier vs. actual CHD path, SAD zero-storage, checkout script governance (PCI DSS v4.0.1 Req 6.4.3 / 11.6.1), TLS/key/secret hygiene, audit log redaction.
    - **Section 2 — `[L2: Jurisdiction]`:** OFAC inbound/outbound screening, FATF controls (EDD for call-for-action, risk-based for grey-listed), EBA PSD2/SCA scope + exemptions + soft-decline fallback, US Nacha ACH authorization/WEB validation/return-code governance, US Durbin debit routing awareness. For every other operating country, apply `docs/sources/global-jurisdictions.md` through `@trx-compliance-geo region - <country>`.
@@ -53,6 +55,8 @@ description: >-
    - **Section 4 — `[L4: Processor]`:** Stripe / Connect / Restricted Businesses, Adyen, PayPal Checkout/Payouts API hygiene, e-wallet recurring vs. one-time compatibility, dynamic payment methods, outbound payout holds/returns, single-PSP concentration.
    - **Section 5 — `[OPS: Operations]`:** Deterministic idempotency (especially outbound payouts), raw-body webhook signature verification & ordering/dedup, integer currency math & 3-way reconciliation, soft vs. hard decline retry taxonomy, network tokens/Account Updater, dispute workflow automation.
 4. **Assign Advisory Priorities (`P0`–`P3`) & Safe Improvements:** for every finding, state observed evidence (`path:L<n>` or `Unknown`), Grade `A`–`D` basis, concrete operational impact, effort (`S`/`M`/`L`), reversibility, and a rollback-safe improvement recommendation.
+   - Prove each finding as § 5 of the method requires, and state its strength: `reproduced`, `confirmed by reading` or `suspected`. Include a short "Done well" list.
+   - End with the coverage table (§ 6): what was read, what was not, and which rules were not tested.
 5. **Include Advisory Disclaimer:** explicitly note where legal counsel (sanctions, licensing, statutory surcharging) or a QSA (formal PCI SAQ/ROC attestation) should confirm final legal/attestation posture.
 6. **Persist outputs (when `.work.trx/` exists):**
    - Write immutable dated report to `.work.trx/reports/YYYYMMDD-payment-audit.md` (never overwrite an earlier dated report).

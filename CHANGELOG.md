@@ -7,12 +7,14 @@ The format follows Keep a Changelog and Semantic Versioning.
 ## [Unreleased]
 
 ### Added
+- `docs/guides/PAYMENT_ANALYSIS_METHOD.md`: how to analyse any payment code, in any language and with any provider. Covers finding flows, project types, 16 money rules, proof before reporting, and a coverage statement. Used by discovery, audits and reconciliation.
+- 14 more defect patterns (19–32): client-set amounts, unconfirmed credits, payments matched to the wrong order, missing authorisation, negative amounts, overspending, dead-end states, unreturned funds, unsafe SDK retries, deadlocks, crypto, terminals and payout-account linking.
 - Orchestrated invocation contract (`skills/SKILL_DEPENDENCIES.md`): `@x-director` in Agent OS calls `@trx-director` with `[via x-director]` and gets a fixed `## trx result` block back. No deploy into the target is needed, and the request is never routed back.
 - `sister-discovery.sh` is now the same file as in Agent OS. It finds renamed checkouts by contents, refuses ambiguous matches, and has `resolve` and `list` commands.
 - `docs/sources/global-jurisdictions.md`: payment regulators and instruments by region in priority order (Costa Rica, Latin America, Europe, Asia, United States, then the rest), with a check mark per row and a change calendar. Costa Rica has its own section.
 - `docs/sources/costa-rica-processors.md`: BAC, Banco Nacional, PowerTranz, ONVO, Tilopay and SINPE service facts with their code consequences, used by `@trx-processor-rails`.
 - `docs/guides/PAYMENT_METHOD_SELECTION.md` and `@trx-processor-rails choose`: pick a method and provider, design direct debits, and start building before any affiliation exists.
-- `docs/guides/PAYMENT_CODE_REMEDIATION.md`: fix-spec format and 18 payment defect patterns with fixes and tests.
+- `docs/guides/PAYMENT_CODE_REMEDIATION.md`: fix-spec format and the first 18 payment defect patterns with fixes and tests.
 - `@trx-compliance-geo region - <country>` and `licensing` modes, wired into the director, router, discovery, audit and sources skills.
 - `trx-fix` skill (19 skills in total): edits application code only when a developer explicitly asks. All other skills stay read-only on application code.
 - PCI SSC FAQ 1588 and 1331 guidance, including in the Layer 1 standard, and Visa's published VAMP thresholds.

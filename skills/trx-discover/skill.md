@@ -36,12 +36,14 @@ description: >-
 
 ## Read-Only Discovery Checklist
 
+Follow `docs/guides/PAYMENT_ANALYSIS_METHOD.md` §§ 1–3: find every place money moves, name the project type, and trace each flow to the bank. The list below adds provider-specific clues. An unknown language, provider or hand-written HTTP client is not a reason to skip a flow.
+
 Inspect the target repository systematically (marking anything not present in code as `Unknown` in `.work.trx/plans/UNKNOWNS.md`, never stopping):
 
-1. **Dependencies & SDKs (`[L4: Processor]`):** inspect `package.json`, `requirements.txt`, `pyproject.toml`, `go.mod`, `pom.xml`, `Gemfile`, `composer.json`, `Cargo.toml`, etc. for Stripe (`stripe`, `@stripe/stripe-js`), Adyen (`@adyen/api-library`, `@adyen/adyen-web`), PayPal (`@paypal/*`), Braintree, Checkout.com, Worldpay, Square, dLocal, Mercado Pago, Razorpay, Paystack, Flutterwave, Plaid/ACH, 3DS SDKs, or sanctions/KYC SDKs.
+1. **Dependencies & SDKs (`[L4: Processor]`):** inspect `package.json`, `requirements.txt`, `pyproject.toml`, `go.mod`, `pom.xml`, `Gemfile`, `composer.json`, `Cargo.toml`, etc. for Stripe (`stripe`, `@stripe/stripe-js`), Adyen (`@adyen/api-library`, `@adyen/adyen-web`), PayPal (`@paypal/*`), Braintree, Checkout.com, Worldpay, Square, dLocal, Mercado Pago, Razorpay, Paystack, Flutterwave, PowerTranz/FAC, Cybersource, Lyra, ONVO, Tilopay, Plaid/ACH, 3DS SDKs, or sanctions/KYC SDKs.
 2. **Inbound Capture & Checkout Pages (`[L1: Security]` / `[L4: Processor]`):** locate checkout routes, HTML/React/mobile payment components, iframe/Elements/Drop-in vs. raw card input forms, CSP headers, and third-party scripts loaded on payment pages.
 3. **Authentication & 3DS / SCA Flows (`[L2: Jurisdiction]` / `[L3: Network]`):** search for `three_d_secure`, `3ds`, `cavv`, `eci`, `exemption`, `sca`, `setup_future_usage`, `off_session`, `mit`, `networkTransactionId`, `storedPaymentMethod`.
-4. **Outbound Payouts & Marketplace Splits (`[L4: Processor]` / `[L2: Jurisdiction]`):** search for `transfers`, `payouts`, `connect`, `destination`, `disbursement`, `ach`, `nacha`, `iban`, `sepa`, `pix`, `upi`, `spei`, `qris`, `mandate`, `escrow`, `wallet_balance`, `ofac`, `sanctions`, `kyc`, `fatf`.
+4. **Outbound Payouts & Marketplace Splits (`[L4: Processor]` / `[L2: Jurisdiction]`):** search for `transfers`, `payouts`, `connect`, `destination`, `disbursement`, `ach`, `nacha`, `iban`, `sepa`, `pix`, `upi`, `spei`, `qris`, `sinpe`, `dtr`, `withdraw`, `mandate`, `escrow`, `wallet_balance`, `ofac`, `sanctions`, `kyc`, `fatf`.
 5. **Webhooks, Idempotency & Ledger (`[OPS: Operations]`):** locate webhook endpoints, signature verification calls (`constructEvent`, HMAC verify, PayPal verify), `Idempotency-Key` / `PayPal-Request-Id` usage, currency data types (check for `float` vs. integer minor units), ledger tables, and reconciliation cron jobs.
    - Record every country implied by currencies, locales, phone or tax-ID formats, bank-account formats and local rails in `JURISDICTION_SCOPE.md` as `inferred` until confirmed.
 6. **Disputes & Descriptors (`[L3: Network]` / `[OPS: Operations]`):** locate `statement_descriptor`, `dispute` / `chargeback` webhook handlers, refund flows, and decline retry loops.
